@@ -1,0 +1,18 @@
+# Rust / StarryOS build artifacts
+target/
+*.elf
+*.bin
+*.img
+disk.img*
+
+# Probe binaries
+probes/hello_static
+probes/hello_dynamic
+probes/cpp_minimal
+probes/cpp_hello
+probes/cpp_thread
+probes/pthread_c
+probes/udp_probe
+probes/rcvtimeo_probe
+probes/talker
+probes/listener

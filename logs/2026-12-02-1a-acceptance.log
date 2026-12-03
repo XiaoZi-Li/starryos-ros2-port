@@ -1,0 +1,126 @@
+make[1]: Entering directory '/home/ljorjin/starry-work/StarryOS/make'
+axconfig-gen defconfig.toml /home/ljorjin/.cargo/registry/src/mirrors.ustc.edu.cn-38d0e5eb5da2abae/axplat-riscv64-qemu-virt-0.3.1-pre.6/axconfig.toml  -w arch=riscv64 -w platform=riscv64-qemu-virt -o "/home/ljorjin/starry-work/StarryOS/.axconfig.toml" -w plat.phys-memory-size=1073741824
+make[1]: Leaving directory '/home/ljorjin/starry-work/StarryOS/make'
+make[1]: Entering directory '/home/ljorjin/starry-work/StarryOS/make'
+axconfig-gen defconfig.toml /home/ljorjin/.cargo/registry/src/mirrors.ustc.edu.cn-38d0e5eb5da2abae/axplat-riscv64-qemu-virt-0.3.1-pre.6/axconfig.toml  -w arch=riscv64 -w platform=riscv64-qemu-virt -o "/home/ljorjin/starry-work/StarryOS/.axconfig.toml" -w plat.phys-memory-size=1073741824 -c "/home/ljorjin/starry-work/StarryOS/.axconfig.toml"
+    Building App: StarryOS, Arch: riscv64, Platform: riscv64-qemu-virt, App type: rust
+cargo -C /home/ljorjin/starry-work/StarryOS build -Z unstable-options --target riscv64gc-unknown-none-elf --target-dir /home/ljorjin/starry-work/StarryOS/target --release  --features "axfeat/defplat axfeat/dwarf qemu"
+    Finished `release` profile [optimized] target(s) in 0.23s
+./dwarf.sh /home/ljorjin/starry-work/StarryOS/StarryOS_riscv64-qemu-virt.elf rust-objcopy --binary-architecture=riscv64
+rust-objcopy --binary-architecture=riscv64 /home/ljorjin/starry-work/StarryOS/StarryOS_riscv64-qemu-virt.elf --strip-all -O binary /home/ljorjin/starry-work/StarryOS/StarryOS_riscv64-qemu-virt.bin
+    Running on qemu...
+qemu-system-riscv64 -m 1G -smp 1 -machine virt -bios default -kernel /home/ljorjin/starry-work/StarryOS/StarryOS_riscv64-qemu-virt.bin -device virtio-blk-pci,drive=disk0 -drive id=disk0,if=none,format=raw,file=disk.img -device virtio-net-pci,netdev=net0 -netdev user,id=net0,hostfwd=tcp::5555-:5555,hostfwd=udp::5555-:5555 -nographic
+
+OpenSBI v0.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : timer,mfdeleg
+Platform HART Count       : 1
+Firmware Base             : 0x80000000
+Firmware Size             : 100 KB
+Runtime SBI Version       : 0.2
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000080000000-0x000000008001ffff ()
+Domain0 Region01          : 0x0000000000000000-0xffffffffffffffff (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x00000000bf000000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART ISA             : rv64imafdcsu
+Boot HART Features        : scounteren,mcounteren,time
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 0
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x0000000000000222
+Boot HART MEDELEG         : 0x000000000000b109
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = riscv64
+platform = riscv64-qemu-virt
+target = riscv64gc-unknown-none-elf
+build_mode = release
+log_level = warn
+backtrace = true
+smp = 1
+
+Boot at 2026-12-02 08:53:37.002910600 UTC
+
+[  0.343987 0 axnet_ng:139]   No vsock device found!
+[  0.344550 0 axdisplay:26]   No display device found!
+Welcome to Starry OS!
+SHLVL=1
+HOME=/root
+PWD=/
+
+Use apk to install packages.
+
+starry:~# sh /bin/run-1a.sh
+===== 1A ACCEPTANCE START =====
+----- PROBE: L1-static-c -----
+starry-probe: static-c-ok
+----- PROBE: L1-static-c exit=0 -----
+----- PROBE: L1-dynamic-c -----
+starry-probe: dynamic-c-ok
+----- PROBE: L1-dynamic-c exit=0 -----
+----- PROBE: L2-cpp-minimal -----
+starry-probe: cpp-minimal-ok
+----- PROBE: L2-cpp-minimal exit=0 -----
+----- PROBE: L2-cpp-iostream (known iostream fail, expected) -----
+Segmentation fault (core dumped)
+----- PROBE: L2-cpp-iostream exit=139 -----
+----- PROBE: L2-pthread-c -----
+starry-probe: pthread-worker-ok
+starry-probe: pthread-join-ok
+----- PROBE: L2-pthread-c exit=0 -----
+----- PROBE: L3-udp-loopback -----
+starry-probe: udp-recv=ping from=127.0.0.1:5556
+starry-probe: udp-send=pong
+starry-probe: udp-reply=pong
+----- PROBE: L3-udp-loopback exit=0 -----
+----- PROBE: L3-rcvtimeo-expiry -----
+starry-probe: recvfrom-errno=110 elapsed_ms=2003
+starry-probe: rcvtimeo-timeout-etimedout (Linux returns EAGAIN)
+----- PROBE: L3-rcvtimeo-expiry exit=0 -----
+----- PROBE: L4-talker-listener -----
+starry-listener: subscribing topic=7400
+starry-talker: publish topic=/demo/chatter seq=1
+starry-talker: publish topic=/demo/chatter seq=2
+starry-listener: recv topic=/demo/chatter seq=1 payload=hello ros2 1
+starry-listener: recv topic=/demo/chatter seq=2 payload=hello ros2 2
+starry-talker: publish topic=/demo/chatter seq=3
+starry-talker: publish topic=/demo/chatter seq=4
+starry-listener: recv topic=/demo/chatter seq=3 payload=hello ros2 3
+starry-listener: recv topic=/demo/chatter seq=4 payload=hello ros2 4
+starry-talker: publish topic=/demo/chatter seq=5
+starry-talker: done
+starry-listener: recv topic=/demo/chatter seq=5 payload=hello ros2 5
+starry-listener: total=5
+starry-probe: talker-exit=0 listener-exit=0
+----- PROBE: L4-talker-listener done -----
+===== 1A ACCEPTANCE END =====
+starry:~# QEMU: Terminated
+make[1]: Leaving directory '/home/ljorjin/starry-work/StarryOS/make'
