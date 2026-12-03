@@ -8,6 +8,8 @@
 
 - tgoskits 修复：https://github.com/XiaoZi-Li/tgoskits/commit/751ec2ee838ad0ade381b2bd139482bdb820a9d5
 - smoltcp 依赖：https://github.com/XiaoZi-Li/smoltcp/commit/ad6b3a9fe584cdc672aa37f5c093c4d5db878f0f
+- tgoskits 仓库内的复现记录：https://github.com/XiaoZi-Li/tgoskits/blob/fix/udp-rcvbuf/docs/task1-udp-rcvbuf/README.md
+- 分支：`fix/udp-rcvbuf`（最新提交 `0d4817d`，包含本记录的仓库内副本）
 
 ## 环境
 
