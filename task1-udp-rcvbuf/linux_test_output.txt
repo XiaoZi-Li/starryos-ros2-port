@@ -1,0 +1,14 @@
+kernel=6.6.87.2-microsoft-standard-WSL2
+net.core.rmem_max=8388608
+net.core.rmem_default=8388608
+
+request=   8192 readback=  16384
+request= 131072 readback= 262144
+request=   1024 readback=   2304
+
+change A to 32 KiB
+A readback=65536
+B readback=262144
+
+Linux rule: readback is doubled, clamped to [SOCK_MIN_RCVBUF, rmem_max],
+and each socket keeps its own value.

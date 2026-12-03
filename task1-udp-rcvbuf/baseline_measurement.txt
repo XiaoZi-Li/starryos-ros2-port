@@ -1,0 +1,16 @@
+# 基线 ee5248cdf 测量结果（修改前）
+
+## SO_RCVBUF 读回（ax-net 宿主测试）
+
+```
+baseline: request=8192 readback=65536 request=131072 readback=65536
+```
+
+## 内存网卡实收（100 条 × 1000 字节，发送结束后读取）
+
+```
+baseline: small=65 packets/65000 bytes, large=65 packets/65000 bytes
+```
+
+说明：两个接收 socket 均使用基线固定的 64 KiB payload 缓冲和 256 个 metadata 槽；
+65536 / 1000 = 65 条，第 66 条会超过上限。
