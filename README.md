@@ -1,22 +1,16 @@
 # StarryOS ROS2 Port
 
-个人进展记录：在 StarryOS（aarch64 ROCK 4D 实板 + riscv64 QEMU 验证）上打通 ROS2 应用运行所需的最小系统能力，并逐步做 DDS、传感器、上层应用与内核兼容修复。
+训练营项目三（StarryOS 应用生态）的个人完整过程记录：从进群前基于选题说明自建的 1A 最小链路验证，到进群后按官方任务书完成 UDP 接收缓冲区修复，再到当前 ROCK 4D 实板任务阶段。
 
-> 本仓库是训练营项目三（StarryOS 应用生态）的个人进展记录，不是 StarryOS 官方仓库。当前主攻任务 2（SO_LINGER / ros2 daemon），任务 5（YOLO 驱动真实小车）排队中。
+> 本仓库是个人进展记录，不是 StarryOS 官方仓库。三个阶段的编号体系不同，记录时严格区分：1A 是选题说明里的入门子任务，任务一/任务 2/任务 5 是进群后的官方编号。
 
-## 当前进度
+## 阶段划分
 
-2026-12-08：任务 2 前期基线完成。目标板确认为 Radxa ROCK 4D（RK3576，aarch64），替代原 RK3588；aarch64 musl 工具链就绪，`cargo xtask starry build --preset rock-4d` 构建通过；Linux 侧 SO_LINGER 对照探针已跑出基线，等待板子做板上对照。
+### 阶段 0：进群前的 1A 自建验证（2026-12-02）
 
-2026-12-04：任务 1（UDP `SO_RCVBUF` 按 socket 生效）完成，修复提交在 tgoskits 个人仓库 `fix/udp-rcvbuf` 分支，172 项宿主单测通过。
+背景：尚未进群，手上只有项目三选题说明。说明里方向一按 1A 最小运行链路 → 1C DDS / 1D 传感器 → 1B SLAM 分层，1A 的目标是编译 talker/listener、适配 libc/pthread/动态链接/系统调用、打通话题收发、整理兼容问题清单。
 
-2026-12-02：1A 最小链路验收通过，覆盖从系统启动到跨进程话题发布/订阅的 6 组探针。C++ iostream 启动段错误仍是高优先级阻塞点。
-
-| 任务 | 状态 | 记录 |
-|---|---|---|
-| 任务 1：UDP `SO_RCVBUF` | 已完成 | [task1-udp-rcvbuf/README.md](task1-udp-rcvbuf/README.md) |
-| 任务 2：`SO_LINGER` / ros2 daemon | 进行中，基线完成待板 | [task2-so-linger/README.md](task2-so-linger/README.md) |
-| 任务 5：YOLO 驱动真实小车 | 未开始，小车主控同步换 ROCK 4D | 待补 |
+做法与限制：按 1A 的目标先建本仓库，在 riscv64 QEMU 上逐层验证运行时能力。当时拿不到 riscv64 的 rclcpp/DDS 基线，话题收发用自研最小 UDP 协议模拟，属于「最小等价链路」，不是真实 ROS 2。
 
 | 层级 | 能力 | 结果 |
 |---|---|---|
@@ -27,14 +21,43 @@
 | L3 | UDP 回环、`SO_RCVTIMEO` 到期 | 通过，超时 errno 为 `ETIMEDOUT` |
 | L4 | 跨进程话题发布/订阅（自研最小协议） | 通过，5/5 条消息 |
 
-完整结果与问题记录见 [docs/compatibility-matrix.md](docs/compatibility-matrix.md)，当次验收日志见 [logs/2026-12-02-1a-acceptance.log](logs/2026-12-02-1a-acceptance.log)。
+产出：`probes/` 逐层探针、`tools/run_1a_acceptance.py` 自动验收、`docs/compatibility-matrix.md` 兼容性清单、`logs/2026-12-02-1a-acceptance.log` 验收日志。
+
+### 阶段 1：进群后的官方任务一（2026-12-04，已完成）
+
+官方任务书要点：ChenlongOS 已能通过 UDP 运行 ROS 2；普通 IPv4 UDP 套接字设置 `SO_RCVBUF` 时，申请 8 KiB 和 128 KiB 都返回成功，两次读回却都是 64 KiB。要求让 setsockopt 能调整单个套接字的实际接收容量，getsockopt 读回生效值。基线为 MF-B/tgoskits `ee5248cdf`，交付代码与回归测试、复现记录、实现说明，截止 12 月 4 日 23:59。
+
+验收三项：①两个套接字分别申请 8 KiB 和 128 KiB，各自读回生效值且互不影响；②发送带序号报文，大档一次排队的有效载荷能超过 64 KiB；③从大档缩到小档，已入队报文按原序原内容读出。
+
+结果：定位到两层根因——`GeneralOptions` 对 `ReceiveBuffer` 空 TODO 却返回成功（set 假成功、get 死值），以及 smoltcp `PacketBuffer` 创建时固定 64 KiB 无 resize 接口。在 `PacketBuffer` 增加 `payload_limit` 逻辑预算，ax-net 按 Linux 规则计算生效值（翻倍 / 下限 2304 / 上限 262144），缩容只降闸门不丢已排队报文。172 项宿主单测通过，修复提交在 tgoskits 个人仓库 `fix/udp-rcvbuf` 分支，开会分享讲稿见本地 `task1-udp-rcvbuf-share/`。
+
+### 阶段 2：ROCK 4D 实板任务阶段（2026-12-08 起，进行中）
+
+官方通知：本轮实板开发板从 RK3588 换为 RK3576（Radxa ROCK 4D），任务目录更新为 12 项；每套设备是一辆已装好 RK3576 主控板的小车加一个 USB 摄像头，押金 500 元，预计周二或周三寄出。
+
+已报名：第一志愿任务 2（一级，修复 ROS 2 后台服务所需的 TCP `SO_LINGER`），第二志愿任务 5（二级，让 YOLO 识别结果驱动真实小车）。
+
+任务 2 进展：官方环境说明板上是带 Python 和 ros2cli 的 ARM64 Humble，`ros2 daemon start` 设置 `SO_LINGER` 时内核返回 Errno 92（`ENOPROTOOPT`）。已完成 Linux 对照基线、aarch64 musl 工具链安装、`cargo xtask starry build --preset rock-4d` 构建，等待到板做板上对照与 daemon 验收。
+
+任务 5 状态：前置是任务 11「打通 USB Host 并从 UVC 摄像头取得首帧」，该题尚未完成，需要组内分工或自愿兼领；小车主控已确认随板换成 RK3576，接车前需确认底盘型号、供电和控制接口。
+
+## 任务总表
+
+| 阶段 | 任务 | 状态 | 记录 |
+|---|---|---|---|
+| 阶段 0 | 1A 最小运行链路（自建，非官方编号） | 完成 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
+| 阶段 1 | 官方任务一：UDP `SO_RCVBUF` 按套接字生效 | 完成 | [task1-udp-rcvbuf/README.md](task1-udp-rcvbuf/README.md) |
+| 阶段 2 | 任务 2：TCP `SO_LINGER` | 进行中，基线完成待板 | [task2-so-linger/README.md](task2-so-linger/README.md) |
+| 阶段 2 | 任务 5：YOLO 驱动真实小车（前置任务 11） | 已报名，未开始 | 见上方阶段 2 说明 |
 
 ## 环境
 
 | 项 | 版本 |
 |---|---|
 | 宿主 | Windows 11 + WSL2 Ubuntu 22.04 |
-| 目标板 | Radxa ROCK 4D（RK3576，4×A72 + 4×A53，aarch64，6 TOPS NPU） |
+| 目标板 | Radxa ROCK 4D（RK3576，4×A72 + 4×A53，aarch64，6 TOPS NPU，双 NPU 核） |
+| 板上 ROS 2 | 原卡带 Python 和 ros2cli 的 ARM64 Humble 环境 |
+| 实板设备 | 已装 RK3576 主控板的小车一辆 + USB 摄像头，押金 500 元 |
 | QEMU | 6.2.0；riscv64 virt 用于 1A，ROCK 4D 无专用 QEMU 配置，实板验证走 U-Boot + 串口（`/dev/ttyUSB0`，1500000） |
 | StarryOS | `2e075accf4fb0aefdd1d252ebd9ccf29727d9923`（1A）；任务 1/2 基于 `chenlong-rk3588-ros2-series`（`ee5248c`） |
 | Rust | nightly-2026-02-25（1A）；任务 1/2 仓库指定 nightly-2026-11-13 |
@@ -48,7 +71,7 @@ probes/            逐层验证的 C/C++ 探针与一键验收脚本
 tools/             自动拉起 QEMU、执行验收并落日志的脚本
 docs/              兼容性清单与验收记录
 logs/              验收日志
-task1-udp-rcvbuf/  任务 1：UDP SO_RCVBUF 修复记录
+task1-udp-rcvbuf/  官方任务一：UDP SO_RCVBUF 修复记录
 task2-so-linger/   任务 2：SO_LINGER 基线与实现记录
 ```
 
@@ -70,13 +93,13 @@ make ARCH=riscv64 run
 - 未 `connect` 的 UDP socket 调用 `recv` 返回 `Socket not connected`，需改用 `recvfrom`。
 - `SO_RCVTIMEO` 到期返回 `ETIMEDOUT(110)`，Linux 为 `EAGAIN(11)`，超时处理需兼容。
 - `SO_RCVBUF` 曾为固定 64 KiB 常量且 setsockopt 无效，已在任务 1 修复为按 socket 生效，读回规则对齐 Linux（翻倍 / 下限 2304 / 上限 262144）。
-- `SO_LINGER` 尚未实现，`opt.rs` 中仍是 TODO，`ros2 daemon` 因此返回 `ENOPROTOOPT`；任务 2 正在补。
+- `SO_LINGER` 尚未实现，`opt.rs` 中仍是 TODO，`ros2 daemon start` 设置该选项时返回 Errno 92（`ENOPROTOOPT`）；任务 2 正在补。
 - 零等待关闭在 Linux 上无论有无未发数据，对端都收到 `ECONNRESET`，实现必须走 RST 而非 FIN。
 
 ## 下一步
 
-1. 等 ROCK 4D 到板：串口进 `root@starry`，确认镜像里有 `ros2 node list --no-daemon` 基线。
+1. 等 ROCK 4D 到板：串口进 `root@starry`，确认 `ros2 node list --no-daemon` 可用。
 2. 板上跑 `so_linger_probe_aarch64`，与 Linux 基线对照。
 3. 实现 `SO_LINGER`：ax-net 选项存储 + syscall 分发 + `TcpSocket` 零等待 `abort()`。
-4. 任务 2 收口后排队任务 5，小车主控同步换 ROCK 4D，先确认装的是 ChenlongOS 还是 Radxa Debian（决定 NPU 走 rknpu 还是 RKNN）。
+4. 任务 2 收口后推进任务 5，但任务 5 的前置任务 11（USB Host + UVC 首帧）尚未完成，需要组内分工或兼领。
 5. iostream 段错误定位作为 rclcpp 前置项，随真实 ROS 2 基线一起推进。

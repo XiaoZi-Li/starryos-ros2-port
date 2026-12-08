@@ -4,15 +4,27 @@
 
 Linux 基线已完成，板上对照待 ROCK 4D 到板。核心发现：零等待关闭在 Linux 上无论发送队列是否为空，对端都收到 `ECONNRESET`；实现必须走 RST（smoltcp `abort()`），不能依赖正常 `close()` 的 FIN。
 
+## 官方任务口径
+
+任务 2「修复 ROS 2 后台服务所需的 TCP SO_LINGER」，ROS 2 一级。
+
+现象：在原卡带 Python 和 ros2cli 的 ARM64 Humble 环境中，`ros2 daemon start` 创建 XML-RPC 服务时设置 TCP `SO_LINGER`，内核返回 Errno 92（`ENOPROTOOPT`），后台服务启动失败。
+
+验收方式：
+
+1. 在 Linux 和板上分别建立一对 TCP 连接，用 setsockopt 设置、getsockopt 读回 `SO_LINGER`，核对启用标志和等待时间；在连接状态和数据相同的条件下启用零等待并关闭一端，对照另一端的读写结果。
+2. 在板上启动一个名称已知的 ROS 2 节点，依次执行 `ros2 daemon start`、`ros2 node list`、`ros2 daemon stop`，确认能列出该节点，停止并重新启动后台服务后仍可查询。
+
 ## 目标
 
-`ros2 daemon` 创建 TCP socket 时设置 `SO_LINGER`，StarryOS 返回 `ENOPROTOOPT`（Protocol not available），默认的 ros2 命令无法使用 daemon。需要补齐 `SO_LINGER` 的设置、读回和零等待关闭行为，让 `ros2 daemon start / node list / daemon stop` 正常工作。
+补齐 `SO_LINGER` 的设置、读回和零等待关闭行为，让默认的 ROS 2 命令能使用后台服务。当前代码中该选项在 `os/StarryOS/kernel/src/syscall/net/opt.rs` 被注释为 TODO，调用落到 `ENOPROTOOPT`。
 
 ## 环境
 
 | 项 | 值 |
 |---|---|
 | 目标板 | Radxa ROCK 4D（RK3576，aarch64，6 TOPS NPU） |
+| 板上 ROS 2 | 原卡带 Python 和 ros2cli 的 ARM64 Humble 环境 |
 | 构建 | `cargo xtask starry build --preset rock-4d` |
 | 构建前置 | `aarch64-linux-musl-cross/bin` 必须在 PATH（`lwprintf-rs` 的 build.rs 依赖） |
 | 构建产物 | `target/aarch64-unknown-none-softfloat/release/starryos{,.bin}` |

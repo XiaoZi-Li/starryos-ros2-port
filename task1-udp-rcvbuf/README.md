@@ -4,6 +4,16 @@
 
 已完成。`SO_RCVBUF` 现在按 socket 生效，读回规则与 Linux 对齐（申请值翻倍、最小 2304、上限 262144），缩容不会丢弃已排队报文。
 
+## 官方任务与验收对应
+
+官方任务书：普通 IPv4 UDP 套接字设置 `SO_RCVBUF`，申请 8 KiB 和 128 KiB 均返回成功但读回都是 64 KiB；要求 setsockopt 可调、getsockopt 读回生效值，基线 MF-B/tgoskits `ee5248cdf`，交付代码与回归测试、复现记录、实现说明。
+
+| 官方验收项 | 证据 |
+|---|---|
+| 两个套接字分别申请 8 KiB / 128 KiB，各自读回且互不影响 | 宿主回归测试覆盖 8/128 KiB 读回与独立性；见下文「ChenlongOS 修改前后」 |
+| 大档一次排队的有效载荷超过 64 KiB | 128 KiB 档实收 100 条 / 100000 B，超过原 64 KiB |
+| 从大档缩到小档，已入队报文按原序原内容读出 | 大档排队 40 条后缩到 8 KiB，40 条全部按原序读出；再发 100 条只收 16 条 |
+
 ## 提交
 
 - tgoskits 修复：https://github.com/XiaoZi-Li/tgoskits/commit/751ec2ee838ad0ade381b2bd139482bdb820a9d5
