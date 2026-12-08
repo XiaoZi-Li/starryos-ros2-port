@@ -47,7 +47,7 @@
 |---|---|---|---|
 | 阶段 0 | 1A 最小运行链路（自建，非官方编号） | 完成 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
 | 阶段 1 | 官方任务一：UDP `SO_RCVBUF` 按套接字生效 | 完成 | [task1-udp-rcvbuf/README.md](task1-udp-rcvbuf/README.md) |
-| 阶段 2 | 任务 2：TCP `SO_LINGER` | 进行中，基线完成待板 | [task2-so-linger/README.md](task2-so-linger/README.md) |
+| 阶段 2 | 任务 2：TCP `SO_LINGER` | 代码完成待板，提交 `2aa784d` | [task2-so-linger/README.md](task2-so-linger/README.md) |
 | 阶段 2 | 任务 5：YOLO 驱动真实小车（前置任务 11） | 已报名，未开始 | 见上方阶段 2 说明 |
 
 ## 环境

@@ -1,6 +1,8 @@
 # 任务 2：SO_LINGER 与 ros2 daemon
 
-## 结论（进行中）
+## 结论（代码完成，待板验证）
+
+2026-12-08：实现完成并提交，提交号 `2aa784d`，分支 `fix/so-linger`。宿主测试 172 项通过，ax-net 宿主与 aarch64 两个组合 clippy 干净，仓库测试入口 `all std tests passed`，ROCK 4D 构建通过（199.49s）。
 
 Linux 基线已完成，板上对照待 ROCK 4D 到板。核心发现：零等待关闭在 Linux 上无论发送队列是否为空，对端都收到 `ECONNRESET`；实现必须走 RST（smoltcp `abort()`），不能依赖正常 `close()` 的 FIN。
 
@@ -99,10 +101,16 @@ export PATH="$HOME/starry-work/toolchains/aarch64-linux-musl-cross/bin:$PATH"
 cargo xtask starry build --preset rock-4d
 ```
 
-## 后续实现清单
+## 实现清单
 
-- `net/ax-net/src/options.rs`：新增 `Linger` 载荷与分发项。
-- `net/ax-net/src/general.rs`：存储 linger 状态，处理 set/get 与负值校验。
-- `net/ax-net/src/tcp.rs`：`Drop` 中零等待走 `abort()`，普通关闭保持 orphan。
-- `os/StarryOS/kernel/src/syscall/net/opt.rs`：加 `LingerConv` 与 `(SOL_SOCKET, SO_LINGER)` 分发。
-- 板上：跑 `so_linger_probe_aarch64` 对照 Linux；确认 `ros2 node list --no-daemon`；完成 daemon 三条命令与重启复测。
+- [x] `net/ax-net/src/options.rs`：新增 `Linger` 载荷与分发项。
+- [x] `net/ax-net/src/general.rs`：存储 onoff/秒数，处理 set/get，负值返回 `EINVAL`。
+- [x] `net/ax-net/src/tcp.rs`：`Drop` 中零等待走 `abort()` 发 RST，handle 留在 orphan 池一个 poll 周期；新增 3 个单元测试。
+- [x] `os/StarryOS/kernel/src/syscall/net/opt.rs`：`LingerConv` 与 `(SOL_SOCKET, SO_LINGER)` 分发。
+- [x] `net/ax-net/src/router.rs`：顺带修掉基线的 `collapsible_if` lint。
+- [ ] 板上：跑 `so_linger_probe_aarch64` 对照 Linux。
+- [ ] 板上：确认 `ros2 node list --no-daemon`，完成 daemon 三条命令与重启复测。
+
+## 实现要点
+
+零等待分支不能 `abort()` 后立刻把 socket 从集合里移除：smoltcp 的 `abort()` 只标记 Closed，RST 要等下一次 poll 才发。实现让 abortive 路径也进入 orphan 池，协议执行器先 `iface.poll()` 发 RST、再 `reap_orphans()` 回收 Closed 的 socket，正好覆盖这个窗口。
