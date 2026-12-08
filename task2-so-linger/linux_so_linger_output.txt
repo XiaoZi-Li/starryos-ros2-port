@@ -1,0 +1,17 @@
+CASE default get=ok onoff=0 linger=0
+CASE set_1_5 set=ok
+CASE set_1_5 get=ok onoff=1 linger=5
+CASE set_1_0 set=ok
+CASE set_1_0 get=ok onoff=1 linger=0
+CASE set_0_0 set=ok
+CASE set_0_0 get=ok onoff=0 linger=0
+CASE set_1_neg1 set=ok
+CASE set_1_neg1 get=ok onoff=1 linger=-1752346657
+CASE zero_close_pending sent=12288
+CASE zero_close_pending set=ok
+CASE zero_close_pending get=ok onoff=1 linger=0
+CASE zero_close_pending peer_bytes=12288 peer_errno=104 (Connection reset by peer)
+CASE zero_close_clean set=ok
+CASE zero_close_clean get=ok onoff=1 linger=0
+CASE zero_close_clean peer_bytes=0 peer_errno=104 (Connection reset by peer)
+CASE normal_close peer_bytes=5 peer_eof=1

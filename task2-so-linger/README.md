@@ -1,0 +1,96 @@
+# 任务 2：SO_LINGER 与 ros2 daemon
+
+## 结论（进行中）
+
+Linux 基线已完成，板上对照待 ROCK 4D 到板。核心发现：零等待关闭在 Linux 上无论发送队列是否为空，对端都收到 `ECONNRESET`；实现必须走 RST（smoltcp `abort()`），不能依赖正常 `close()` 的 FIN。
+
+## 目标
+
+`ros2 daemon` 创建 TCP socket 时设置 `SO_LINGER`，StarryOS 返回 `ENOPROTOOPT`（Protocol not available），默认的 ros2 命令无法使用 daemon。需要补齐 `SO_LINGER` 的设置、读回和零等待关闭行为，让 `ros2 daemon start / node list / daemon stop` 正常工作。
+
+## 环境
+
+| 项 | 值 |
+|---|---|
+| 目标板 | Radxa ROCK 4D（RK3576，aarch64，6 TOPS NPU） |
+| 构建 | `cargo xtask starry build --preset rock-4d` |
+| 构建前置 | `aarch64-linux-musl-cross/bin` 必须在 PATH（`lwprintf-rs` 的 build.rs 依赖） |
+| 构建产物 | `target/aarch64-unknown-none-softfloat/release/starryos{,.bin}` |
+| 板端启动 | U-Boot + 串口 `/dev/ttyUSB0`，1500000 波特率，提示符 `root@starry:~#` |
+| 交叉编译探针 | `aarch64-linux-musl-gcc -static` |
+| QEMU | ROCK 4D 无专用配置，不作为验收路径 |
+
+## Linux 对照输出
+
+```text
+CASE default get=ok onoff=0 linger=0
+CASE set_1_5 set=ok
+CASE set_1_5 get=ok onoff=1 linger=5
+CASE set_1_0 set=ok
+CASE set_1_0 get=ok onoff=1 linger=0
+CASE set_0_0 set=ok
+CASE set_0_0 get=ok onoff=0 linger=0
+CASE set_1_neg1 set=ok
+CASE set_1_neg1 get=ok onoff=1 linger=-1752346657
+CASE zero_close_pending sent=12288
+CASE zero_close_pending set=ok
+CASE zero_close_pending get=ok onoff=1 linger=0
+CASE zero_close_pending peer_bytes=12288 peer_errno=104 (Connection reset by peer)
+CASE zero_close_clean set=ok
+CASE zero_close_clean get=ok onoff=1 linger=0
+CASE zero_close_clean peer_bytes=0 peer_errno=104 (Connection reset by peer)
+CASE normal_close peer_bytes=5 peer_eof=1
+```
+
+## 关键行为
+
+1. 新连接的 socket 默认 `{onoff=0, linger=0}`。
+2. `{1,5}`、`{1,0}`、`{0,0}` 三组设置都能原样读回。
+3. 负等待值 `{1,-1}`：setsockopt 成功，但读回是 `-1752346657`，Linux 不校验符号也不保证读回值。**这项不对齐**，板上返回原值或 `EINVAL` 都应在报告里注明为已知差异。
+4. 零等待关闭 + 有未发数据（非阻塞发到 EAGAIN，12288 字节）：对端先读到 12288 字节，最后收到 `ECONNRESET(104)`。
+5. 零等待关闭 + 无数据：对端**不读 EOF，直接 `ECONNRESET(104)`**。这是任务 2 的核心语义。
+6. 普通关闭 + 5 字节：对端读到数据后正常 EOF。
+
+## 板上预期
+
+- `SO_LINGER` 能设置、能读回，字段与 Linux 一致。
+- 零等待关闭一律走 `abort()` 发 RST，不判断发送队列是否为空。
+- 普通关闭保持 `close()` + orphan，对端看到数据 + EOF。
+- 负等待值不对齐，报告注明。
+
+## 基线构建记录
+
+2026-12-08 构建通过，耗时 3m38s，features 含 `rknpu`、`rockchip-soc`、`rockchip-dwc-xhci`、`rockchip-sdmmc`、`realtek-rtl8125`。
+
+| 文件 | 大小 | sha256 |
+|---|---|---|
+| `starryos` | 207M | `4ee3a912cf60366a43cde1d14de34272efdb54337b074b1984cc35c67a0c1ac5` |
+| `starryos.bin` | 11M | `15c15180f21ff880b7a10d4afa32396329dacbb77bbc4331be3d5ec0e5969d7c` |
+
+ELF：ELF64、DYN、Machine AArch64、入口 `0xffffffff80000000`。
+
+第一次构建失败原因：`lwprintf-rs` build.rs 需要 `aarch64-linux-musl-gcc -print-sysroot`，工具链已下载但未进 PATH。
+
+## 复跑命令
+
+```sh
+# Linux 基线
+gcc -O2 -Wall -Wextra -o so_linger_probe so_linger_probe.c
+./so_linger_probe
+
+# aarch64 交叉编译
+~/starry-work/toolchains/aarch64-linux-musl-cross/bin/aarch64-linux-musl-gcc \
+  -static -O2 -o so_linger_probe_aarch64 so_linger_probe.c
+
+# 基线构建
+export PATH="$HOME/starry-work/toolchains/aarch64-linux-musl-cross/bin:$PATH"
+cargo xtask starry build --preset rock-4d
+```
+
+## 后续实现清单
+
+- `net/ax-net/src/options.rs`：新增 `Linger` 载荷与分发项。
+- `net/ax-net/src/general.rs`：存储 linger 状态，处理 set/get 与负值校验。
+- `net/ax-net/src/tcp.rs`：`Drop` 中零等待走 `abort()`，普通关闭保持 orphan。
+- `os/StarryOS/kernel/src/syscall/net/opt.rs`：加 `LingerConv` 与 `(SOL_SOCKET, SO_LINGER)` 分发。
+- 板上：跑 `so_linger_probe_aarch64` 对照 Linux；确认 `ros2 node list --no-daemon`；完成 daemon 三条命令与重启复测。
