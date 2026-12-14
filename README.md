@@ -37,7 +37,7 @@
 
 已报名：第一志愿任务 2（一级，修复 ROS 2 后台服务所需的 TCP `SO_LINGER`），第二志愿任务 5（二级，让 YOLO 识别结果驱动真实小车）。
 
-任务 2 进展：官方环境说明板上是带 Python 和 ros2cli 的 ARM64 Humble，`ros2 daemon start` 设置 `SO_LINGER` 时内核返回 Errno 92（`ENOPROTOOPT`）。已完成 Linux 对照基线、aarch64 musl 工具链安装、`cargo xtask starry build --preset rock-4d` 构建，等待到板做板上对照与 daemon 验收。
+任务 2 进展：代码修复已提交至 tgoskits `fix/so-linger` 分支（`2aa784d`），并已完成 ROCK 4D 构建和 SO_LINGER 实板探针验收。2026-12-14 经 COM5（1500000 波特率）测试，两组零等待关闭都返回 `ECONNRESET(104)`，普通关闭为 5 字节后 EOF。当前 SD 卡系统未提供 Python、ros2 CLI 或标准 talker，ROS 2 daemon 验收待补齐可运行的 ARM64 Humble 环境。详见 [任务 2 实板记录](task2-so-linger/board-validation-2026-12-14.md)。
 
 任务 5 状态：前置是任务 11「打通 USB Host 并从 UVC 摄像头取得首帧」，该题尚未完成，需要组内分工或自愿兼领；小车主控已确认随板换成 RK3576，接车前需确认底盘型号、供电和控制接口。
 
@@ -47,7 +47,7 @@
 |---|---|---|---|
 | 阶段 0 | 1A 最小运行链路（自建，非官方编号） | 完成 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
 | 阶段 1 | 官方任务一：UDP `SO_RCVBUF` 按套接字生效 | 完成 | [task1-udp-rcvbuf/README.md](task1-udp-rcvbuf/README.md) |
-| 阶段 2 | 任务 2：TCP `SO_LINGER` | 代码完成待板，提交 `2aa784d` | [task2-so-linger/README.md](task2-so-linger/README.md) |
+| 阶段 2 | 任务 2：TCP `SO_LINGER` | 代码和 socket 实板验收通过，daemon 验收待做 | [task2-so-linger/README.md](task2-so-linger/README.md) |
 | 阶段 2 | 任务 5：YOLO 驱动真实小车（前置任务 11） | 已报名，未开始 | 见上方阶段 2 说明 |
 
 ## 环境
@@ -93,13 +93,11 @@ make ARCH=riscv64 run
 - 未 `connect` 的 UDP socket 调用 `recv` 返回 `Socket not connected`，需改用 `recvfrom`。
 - `SO_RCVTIMEO` 到期返回 `ETIMEDOUT(110)`，Linux 为 `EAGAIN(11)`，超时处理需兼容。
 - `SO_RCVBUF` 曾为固定 64 KiB 常量且 setsockopt 无效，已在任务 1 修复为按 socket 生效，读回规则对齐 Linux（翻倍 / 下限 2304 / 上限 262144）。
-- `SO_LINGER` 尚未实现，`opt.rs` 中仍是 TODO，`ros2 daemon start` 设置该选项时返回 Errno 92（`ENOPROTOOPT`）；任务 2 正在补。
+- `SO_LINGER` 已实现并通过板上 socket 验收；ROS 2 daemon 实测仍待有 Python、ros2 CLI 和 talker 的 ARM64 环境。
 - 零等待关闭在 Linux 上无论有无未发数据，对端都收到 `ECONNRESET`，实现必须走 RST 而非 FIN。
 
 ## 下一步
 
-1. 等 ROCK 4D 到板：串口进 `root@starry`，确认 `ros2 node list --no-daemon` 可用。
-2. 板上跑 `so_linger_probe_aarch64`，与 Linux 基线对照。
-3. 实现 `SO_LINGER`：ax-net 选项存储 + syscall 分发 + `TcpSocket` 零等待 `abort()`。
-4. 任务 2 收口后推进任务 5，但任务 5 的前置任务 11（USB Host + UVC 首帧）尚未完成，需要组内分工或兼领。
-5. iostream 段错误定位作为 rclcpp 前置项，随真实 ROS 2 基线一起推进。
+1. 为 ROCK 4D 准备带 Python、ros2 CLI 和标准 talker 的 ARM64 Humble 环境，再完成 daemon start/list/stop 与重启复测。
+2. 任务 2 daemon 验收完成后，再推进任务 5；其前置任务 11（USB Host + UVC 首帧）尚未完成，需要组内分工或兼领。
+3. iostream 段错误定位作为 rclcpp 前置项，随真实 ROS 2 基线一起推进。
