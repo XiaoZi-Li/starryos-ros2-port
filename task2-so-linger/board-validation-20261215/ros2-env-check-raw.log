@@ -1,0 +1,22 @@
+
+~ # [6nwhich python3 || true; which ros2 || true; ls -la /root/r4check/humble/ros-e
+nv.sh /opt/ros2-loopback/run 2>&1; echo ENV_CHECK_DONE
+[37m[1027.682793 4:90194313266 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff020[m[m
+[37m[1027.683109 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[1027.687300 4:90194313266 [37mstarry_kernel::task::ops:563] [32mTask(90194313266, "busybox") exit with code: 256[m[m
+[37m[1027.687806 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[1027.687482 4:90194313266 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[1027.691204 4:94489280562 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff020[m[m
+[37m[1027.691579 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[1027.695698 4:94489280562 [37mstarry_kernel::task::ops:563] [32mTask(94489280562, "busybox") exit with code: 256[m[m
+[37m[1027.696198 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[1027.695877 4:94489280562 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[1027.699689 4:98784247858 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[1027.700011 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ls: /root/r4check/humble/ros-env.sh: No such file or directory
+-rwxr-xr-x    1 root     root          1254 Dec  7  2026 [1;32m/opt/ros2-loopback/run[m
+[37m[1027.714341 4:98784247858 [37mstarry_kernel::task::ops:563] [32mTask(98784247858, "busybox") exit with code: 256[m[m
+ENV_CHECK_DONE
+[37m[1027.714829 7:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[1027.714523 4:98784247858 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

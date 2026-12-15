@@ -1,5 +1,7 @@
 # 任务 2：SO_LINGER 与 ros2 daemon
 
+> **2026-12-15 方向更新**：老师要求 TCP `SO_LINGER` 内核实现采用 PR #41，PR #24 改为 TCP 关闭行为的系统级回归测试并保留原板端探针。最新进度、验证记录与阻塞以 [项目交接文档](../../HANDOFF-project3-ROCK4D-task2-20261214.md) 顶部为准；2026-12-15 基于 #41 当前 head 的板端预验证见 [board-validation-2026-12-15.md](board-validation-2026-12-15.md)，现有旧内核基线见 [board-baseline-2026-12-15.md](board-baseline-2026-12-15.md)，写入与回滚记录见 [flashing-2026-12-15.md](flashing-2026-12-15.md)。下方 2026-12-08/14 的实现说明和板端记录作为历史材料保留。
+
 ## 结论（代码完成，SO_LINGER 板测通过，daemon 验收待做）
 
 2026-12-08：实现完成并提交，提交号 `2aa784d`，分支 `fix/so-linger`。宿主测试 172 项通过，ax-net 宿主与 aarch64 两个组合 clippy 干净，仓库测试入口 `all std tests passed`，ROCK 4D 构建通过（199.49s）。

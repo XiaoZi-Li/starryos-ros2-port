@@ -1,0 +1,28 @@
+
+~ # [6nbase64 /tmp/p24old/out
+[37m[343.003896 4:42949673012 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[343.004204 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+Q0FTRSBkZWZhdWx0IGdldD1vayBvbm9mZj0wIGxpbmdlcj0wCkNBU0Ugc2V0XzFfNSBzZXQ9b2sK
+Q0FTRSBzZXRfMV81IGdldD1vayBvbm9mZj0xIGxpbmdlcj01CkNBU0Ugc2V0XzFfMCBzZXQ9b2sK
+[37m[343.009732 4:42949673012 [37mstarry_kernel::task::ops:563] [32mTask(42949673012, "busybox") exit with code: 0[m[m
+Q0FTRSBzZXRfMV8wIGdldD1vayBvbm9mZj0xIGxpbmdlcj0wCkNBU0Ugc2V0XzBfMCBzZXQ9b2sK
+[37m[343.010149 2:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+Q0FTRSBzZXRfMF8wIGdldD1vayBvbm9mZj0wIGxpbmdlcj0wCkNBU0Ugc2V0XzFfbmVnMSBzZXQ9
+[37m[343.009913 4:42949673012 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+ZmFpbCBlcnJubz0yMiAoSW52YWxpZCBhcmd1bWVudCkKQ0FTRSBzZXRfMV9uZWcxIGdldD1vayBv
+bm9mZj0wIGxpbmdlcj0wCkNBU0UgemVyb19jbG9zZV9wZW5kaW5nIHNlbnQ9NTI0Mjg4CkNBU0Ug
+emVyb19jbG9zZV9wZW5kaW5nIHNldD1vawpDQVNFIHplcm9fY2xvc2VfcGVuZGluZyBnZXQ9b2sg
+b25vZmY9MSBsaW5nZXI9MApDQVNFIHplcm9fY2xvc2VfcGVuZGluZyBwZWVyX2J5dGVzPTI2MjE0
+NCBwZWVyX2Vycm5vPTEwNCAoQ29ubmVjdGlvbiByZXNldCBieSBwZWVyKQpDQVNFIHplcm9fY2xv
+c2VfY2xlYW4gc2V0PW9rCkNBU0UgemVyb19jbG9zZV9jbGVhbiBnZXQ9b2sgb25vZmY9MSBsaW5n
+ZXI9MApDQVNFIHplcm9fY2xvc2VfY2xlYW4gcGVlcl9ieXRlcz0wIHBlZXJfZXJybm89MTA0IChD
+b25uZWN0aW9uIHJlc2V0IGJ5IHBlZXIpCkNBU0Ugbm9ybWFsX2Nsb3NlIHBlZXJfYnl0ZXM9NSBw
+ZWVyX2VvZj0xCg==
+~ # [6ncat /proc/version
+[37m[343.105610 4:47244640308 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[343.105936 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+cat: can't open '/proc/version': No such file or directory
+[37m[343.109784 4:47244640308 [37mstarry_kernel::task::ops:563] [32mTask(47244640308, "busybox") exit with code: 256[m[m
+[37m[343.110217 5:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[343.109957 4:47244640308 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

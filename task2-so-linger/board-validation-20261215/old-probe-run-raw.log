@@ -1,0 +1,40 @@
+
+~ # [6nchmod +x /tmp/p24old/so_linger_probe_aarch64; /tmp/p24old/so_linger_probe_aa
+rch64 >/tmp/p24old/out 2>/tmp/p24old/err; echo PROBE_EXIT:$?
+[37m[209.088166 4:68719476786 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[209.088490 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[209.092149 4:68719476786 [37mstarry_kernel::task::ops:563] [32mTask(68719476786, "busybox") exit with code: 0[m[m
+[37m[209.092668 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[209.092341 4:68719476786 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[209.096250 4:73014444082 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[209.096567 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[209.098300 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49164 to 127.0.0.1:49163[m[m
+[37m[209.100238 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49166 to 127.0.0.1:49165[m[m
+[37m[209.101931 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49168 to 127.0.0.1:49167[m[m
+[37m[209.103489 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49170 to 127.0.0.1:49169[m[m
+[37m[209.105095 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49172 to 127.0.0.1:49171[m[m
+[37m[209.106772 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49174 to 127.0.0.1:49173[m[m
+[37m[209.114217 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49176 to 127.0.0.1:49175[m[m
+[37m[209.115973 4:73014444082 [37max_net::tcp:1164] [32mTCP connection from 127.0.0.1:49178 to 127.0.0.1:49177[m[m
+[37m[209.116985 4:73014444082 [37mstarry_kernel::task::ops:563] [32mTask(73014444082, "so_linger_probe_aarch64") exit with code: 0[m[m
+PROBE_EXIT:0
+[37m[209.117494 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[209.117164 4:73014444082 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nwc -c /tmp/p24old/out /tmp/p24old/err
+[37m[209.196427 4:77309411378 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[209.196753 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+      665 /tmp/p24old/out
+        0 /tmp/p24old/err
+      665 total
+[37m[209.201296 4:77309411378 [37mstarry_kernel::task::ops:563] [32mTask(77309411378, "busybox") exit with code: 0[m[m
+[37m[209.201710 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[209.201463 4:77309411378 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nsha256sum /tmp/p24old/out /tmp/p24old/err
+[37m[209.273183 4:81604378674 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[209.273501 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+e0487b6ef40885fc82abffb545219a49e6d9147e1e2c0d8a38ac247e549a79d3  /tmp/p24old/out
+[37m[209.277849 4:81604378674 [37mstarry_kernel::task::ops:563] [32mTask(81604378674, "busybox") exit with code: 0[m[m
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  /tmp/p24old/err
+[37m[209.278246 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[209.278013 4:81604378674 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

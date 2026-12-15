@@ -1,0 +1,10 @@
+
+~ # [6nbase64 /tmp/p24new/err
+[37m[480.449778 4:90194313266 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[480.450091 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+RkFJTCA0NTogc3lzY2FsbChTWVNfZ2V0c29ja29wdCwgZmQsIFNPTF9TT0NLRVQsIFNPX0xJTkdF
+[37m[480.454298 4:90194313266 [37mstarry_kernel::task::ops:563] [32mTask(90194313266, "busybox") exit with code: 0[m[m
+UiwgJnZhbHVlLCAmbGVuKSA9PSAwIChlcnJubz0yMikK
+[37m[480.454698 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[480.454482 4:90194313266 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

@@ -1,0 +1,67 @@
+Hardened TCP SO_LINGER regression verification (2026-12-15)
+============================================================
+
+Base: upstream/pr-41 = 6b26e834b8feabc5385508d9411bf73b8c884757
+Previous test commit (before hardening): 62c49a7f044cdd7cc88d473e9f24e0439c954b4b
+Final test commit: 4323da058d557ec3ea69d6e3f99bd6415974c261
+Final test source path: test-suit/starryos/qemu/system/bugfix-tcp-so-linger/src/main.c
+Final commit blob: b2f951dd40a1611582504985c78a88a5f40696e1
+Tested worktree blob: b2f951dd40a1611582504985c78a88a5f40696e1 (identical)
+Hardening diff vs 62c49a7f SHA-256: 22bc7266ac8b26152fc0e94dce8f0827f18dea5d17eb941e90e565e650d9d1ec
+
+What changed
+------------
+- normal_fin_buffered now waits for TCP_INFO.tcpi_state == TCP_CLOSE_WAIT
+  before its first poll(), instead of an unconditional 100 ms sleep.
+- First poll() asserts revents == POLLIN (so POLLERR and POLLHUP both fail).
+- Pass line now prints state=TCP_CLOSE_WAIT.
+
+Linux control (GCC x86-64)
+--------------------------
+Build command:
+  gcc -O2 -Wall -Wextra -pthread -o bugfix-tcp-so-linger-linux \
+    <repo>/test-suit/starryos/qemu/system/bugfix-tcp-so-linger/src/main.c
+Compile: exit 0; compile.txt SHA-256 = 5e833bae3127a2b489f98599a90416e2d7115a8f110599b8f0f735a31cd998b0
+Binary SHA-256 = a743e4f4818f9e3f466de27b30aea51b12f54603b6e293ce39b319789dc88aa4
+
+Runs:
+  ./bugfix-tcp-so-linger-linux > linux-run-1.txt 2> linux-run-1.err  -> exit 0
+  ./bugfix-tcp-so-linger-linux > linux-run-2.txt 2> linux-run-2.err  -> exit 0
+  ./bugfix-tcp-so-linger-linux > linux-run-3.txt 2> linux-run-3.err  -> exit 0
+All .err files are empty.
+
+Key lines identical across all three runs:
+  PASS backpressure zero-linger: queued=807984 drained=98736 recv=-1 errno=104
+  PASS buffered data before FIN: state=TCP_CLOSE_WAIT poll=0x1 SO_ERROR=0 recv=28 EOF
+  PASS TCP SO_LINGER
+
+Full-run outputs differ only in timing/queue figures printed by the pre-existing positive_linger cases.
+linux-run-1.txt SHA-256 = c121a9557a6a504fe45434d6097a046ee9bae1014b6664d7aa268e3ae40647c8
+linux-run-2.txt SHA-256 = 5dc6fdce13de19aadcd2fcbc9c5a5ce75ebb896a237d568dcb6d6acfff7c9daf
+linux-run-3.txt SHA-256 = 20c9e5a6f4f3a050e02311961d0ebb8bf5103c7b8defff90abdea69ac7afefb2
+
+StarryOS aarch64 QEMU
+---------------------
+Command:
+  cd ~/starry-work/tgoskits
+  cargo xtask starry test qemu --arch aarch64 -c qemu/system/bugfix-tcp-so-linger
+Log: qemu-system-test-tcp-info.log
+Log SHA-256: 6f151f75a42ef1c82590063e149e0da3c89c1bc6e0af3efd59acc2a7fd9dc8d5
+Exit: 0; result: 1/1 case(s) passed; total 86.21s.
+
+Key lines:
+  PASS backpressure zero-linger: queued=524284 drained=262140 recv=-1 errno=104
+  PASS buffered data before FIN: state=TCP_CLOSE_WAIT poll=0x1 SO_ERROR=0 recv=28 EOF
+  PASS TCP SO_LINGER
+  STARRY_SYSTEM_TEST_PASSED: /usr/bin/starry-test-suit/bugfix-tcp-so-linger elapsed_s=1.486
+  STARRY_SYSTEM_TEST_SUMMARY: total=1 passed=1 failed=0 elapsed_s=1.500
+  result: 1/1 case(s) passed
+
+Note on the raw log wrapper header
+----------------------------------
+The wrapper header was generated before `git add`/amend; it recorded the old
+HEAD (62c49a7f), the index tree (4bd221c1...), and diff_sha256 22bc7266...
+The test itself ran from the dirty worktree. Content identity is established
+by the matching blobs above: tested worktree blob == final commit blob
+b2f951dd40a1611582504985c78a88a5f40696e1, and the recorded diff hash equals
+the diff 62c49a7f..4323da05. Raw log was not edited after the run.

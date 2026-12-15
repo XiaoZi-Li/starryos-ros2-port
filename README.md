@@ -37,7 +37,7 @@
 
 已报名：第一志愿任务 2（一级，修复 ROS 2 后台服务所需的 TCP `SO_LINGER`），第二志愿任务 5（二级，让 YOLO 识别结果驱动真实小车）。
 
-任务 2 进展：代码修复已提交至 tgoskits `fix/so-linger` 分支（`2aa784d`），并已完成 ROCK 4D 构建和 SO_LINGER 实板探针验收。2026-12-14 经 COM5（1500000 波特率）测试，两组零等待关闭都返回 `ECONNRESET(104)`，普通关闭为 5 字节后 EOF。当前 SD 卡系统未提供 Python、ros2 CLI 或标准 talker，ROS 2 daemon 验收待补齐可运行的 ARM64 Humble 环境。详见 [任务 2 实板记录](task2-so-linger/board-validation-2026-12-14.md)。
+任务 2 进展：2026-12-15 按老师最新要求，内核实现采用 #41，PR #24 转为系统级回归测试。本地基于 #41 当前 head `6b26e834` 的测试提交 `4323da05` 已通过 Linux 对照 3 次、aarch64 QEMU 和 ROCK 4D 板端预验证；新版回归测试和原板端探针在板端均退出 0。当前板端系统仍没有 Python 3、`ros2` CLI 或标准 talker，真实 ROS 2 daemon 集成验收未执行；#41 尚未合并，PR #24 来源分支待同步。代码与复现步骤见 [任务 2 当前成果复现说明](task2-so-linger/reproduction-2026-12-15.md)，板端结果见 [任务 2 板端验证记录](task2-so-linger/board-validation-2026-12-15.md)。此前 2026-12-14 的旧内核记录保留在 [任务 2 实板记录](task2-so-linger/board-validation-2026-12-14.md)。
 
 任务 5 状态：前置是任务 11「打通 USB Host 并从 UVC 摄像头取得首帧」，该题尚未完成，需要组内分工或自愿兼领；小车主控已确认随板换成 RK3576，接车前需确认底盘型号、供电和控制接口。
 
@@ -47,7 +47,7 @@
 |---|---|---|---|
 | 阶段 0 | 1A 最小运行链路（自建，非官方编号） | 完成 | [docs/compatibility-matrix.md](docs/compatibility-matrix.md) |
 | 阶段 1 | 官方任务一：UDP `SO_RCVBUF` 按套接字生效 | 完成 | [task1-udp-rcvbuf/README.md](task1-udp-rcvbuf/README.md) |
-| 阶段 2 | 任务 2：TCP `SO_LINGER` | 代码和 socket 实板验收通过，daemon 验收待做 | [task2-so-linger/README.md](task2-so-linger/README.md) |
+| 阶段 2 | 任务 2：TCP `SO_LINGER` | #41 基线上的回归测试和板端预验证通过；上游待合并，真实 daemon 验收待做 | [task2-so-linger/README.md](task2-so-linger/README.md) |
 | 阶段 2 | 任务 5：YOLO 驱动真实小车（前置任务 11） | 已报名，未开始 | 见上方阶段 2 说明 |
 
 ## 环境

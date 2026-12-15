@@ -1,0 +1,13 @@
+PASS SO_LINGER: enabled=1 seconds=3; short set rejected, get truncated; disabled=(0,3)
+linger=(0,0) SO_ERROR_consumed=0 recv=0 errno=0 send=1 errno=0
+linger=(1,0) SO_ERROR_consumed=0 recv=-1 errno=104 send=-1 errno=32
+linger=(1,0) SO_ERROR_consumed=1 recv=0 errno=0 send=-1 errno=32
+linger=(1,1) queued=0 close_ms=10
+concurrent close_ms=1000,0
+linger=(1,1) queued=524284 close_ms=1000
+PASS queued byte + RST: consumed once by recv
+PASS queued byte + RST: consumed once by SO_ERROR
+PASS queued byte + RST: consumed once by send
+PASS backpressure zero-linger: queued=524284 drained=262140 recv=-1 errno=104
+PASS buffered data before FIN: state=TCP_CLOSE_WAIT poll=0x1 SO_ERROR=0 recv=28 EOF
+PASS TCP SO_LINGER

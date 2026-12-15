@@ -1,0 +1,20 @@
+
+~ # [6nbase64 /tmp/p24old/out
+[37m[217.580082 4:85899345970 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[217.580404 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+Q0FTRSBkZWZhdWx0IGdldD1vayBvbm9mZj0wIGxpbmdlcj0wCkNBU0Ugc2V0XzFfNSBzZXQ9b2sK
+Q0FTRSBzZXRfMV81IGdldD1vayBvbm9mZj0xIGxpbmdlcj01CkNBU0Ugc2V0XzFfMCBzZXQ9b2sK
+[37m[217.585078 4:85899345970 [37mstarry_kernel::task::ops:563] [32mTask(85899345970, "busybox") exit with code: 0[m[m
+Q0FTRSBzZXRfMV8wIGdldD1vayBvbm9mZj0xIGxpbmdlcj0wCkNBU0Ugc2V0XzBfMCBzZXQ9b2sK
+[37m[217.585496 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+Q0FTRSBzZXRfMF8wIGdldD1vayBvbm9mZj0wIGxpbmdlcj0wCkNBU0Ugc2V0XzFfbmVnMSBzZXQ9
+[37m[217.585263 4:85899345970 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+b2sKQ0FTRSBzZXRfMV9uZWcxIGdldD1vayBvbm9mZj0xIGxpbmdlcj0tMQpDQVNFIHplcm9fY2xv
+c2VfcGVuZGluZyBzZW50PTUyNDI4OApDQVNFIHplcm9fY2xvc2VfcGVuZGluZyBzZXQ9b2sKQ0FT
+RSB6ZXJvX2Nsb3NlX3BlbmRpbmcgZ2V0PW9rIG9ub2ZmPTEgbGluZ2VyPTAKQ0FTRSB6ZXJvX2Ns
+b3NlX3BlbmRpbmcgcGVlcl9ieXRlcz0yNjIxNDQgcGVlcl9lcnJubz0xMDQgKENvbm5lY3Rpb24g
+cmVzZXQgYnkgcGVlcikKQ0FTRSB6ZXJvX2Nsb3NlX2NsZWFuIHNldD1vawpDQVNFIHplcm9fY2xv
+c2VfY2xlYW4gZ2V0PW9rIG9ub2ZmPTEgbGluZ2VyPTAKQ0FTRSB6ZXJvX2Nsb3NlX2NsZWFuIHBl
+ZXJfYnl0ZXM9MCBwZWVyX2Vycm5vPTEwNCAoQ29ubmVjdGlvbiByZXNldCBieSBwZWVyKQpDQVNF
+IG5vcm1hbF9jbG9zZSBwZWVyX2J5dGVzPTUgcGVlcl9lb2Y9MQo=
+~ # [6n

@@ -1,0 +1,43 @@
+
+/bin/sh: þ: Illegal byte sequence
+~ # [6ncat /proc/uptime
+[37m[ 35.704538 4:4294967346 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 35.705931 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+35.71 280.00
+[37m[ 35.714504 4:4294967346 [37mstarry_kernel::task::ops:563] [32mTask(4294967346, "busybox") exit with code: 0[m[m
+[37m[ 35.714900 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 35.714672 4:4294967346 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nuname -a
+[37m[ 35.748221 4:8589934642 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 35.748541 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+Linux starry 10.0.0 10.0.0 aarch64 Linux
+[37m[ 35.753328 4:8589934642 [37mstarry_kernel::task::ops:563] [32mTask(8589934642, "busybox") exit with code: 0[m[m
+~ # [37m[ 35.753901 0:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[ 35.753504 4:8589934642 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+cat /proc/cmdline
+[37m[ 35.805917 4:12884901938 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 35.806241 2:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+console=ttyS0,1500000n8 earlycon=uart8250,mmio32,0x2ad40000 root=PARTUUID=efcbf9e7-03 rootfstype=ext4 rootwait rw init=/bin/sh chenlong.kernel=rk3576-npu-fixed-62ecd85168 androidboot.fwver=ddr-v1.10-9071d8ccd4,bl31-v1.19,uboot-17.09-62-6-01/13/2026
+[37m[ 35.810004 4:12884901938 [37mstarry_kernel::task::ops:563] [32mTask(12884901938, "busybox") exit with code: 0[m[m
+~ # [37m[ 35.810386 2:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[ 35.810172 4:12884901938 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+cat /etc/os-release
+[37m[ 35.871518 4:17179869234 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 35.871840 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+NAME="Alpine Linux"
+ID=alpine
+VERSION_ID=3.24.4
+PRETTY_NAME="Alpine Linux v3.24"
+HOME_URL="https://alpinelinux.org/"
+BUG_REPORT_URL="https://gitlab.alpinelinux.org/alpine/aports/-/issues"
+[37m[ 35.879398 2:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 35.879003 4:17179869234 [37mstarry_kernel::task::ops:563] [32mTask(17179869234, "busybox") exit with code: 0[m[m
+[6n[37m[ 35.879172 4:17179869234 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+ls -l /tmp/p24old /tmp/p24new 2>/dev/null; echo LIST_DONE
+[37m[ 35.961268 4:21474836530 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 35.961596 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 35.969060 2:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[ 35.968583 4:21474836530 [37mstarry_kernel::task::ops:563] [32mTask(21474836530, "busybox") exit with code: 256[m[m
+[37m[ 35.968798 4:21474836530 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+LIST_DONE
+~ # [6n

@@ -1,0 +1,1 @@
+FAIL 45: syscall(SYS_getsockopt, fd, SOL_SOCKET, SO_LINGER, &value, &len) == 0 (errno=22)

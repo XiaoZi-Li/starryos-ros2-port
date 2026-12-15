@@ -1,0 +1,15 @@
+
+~ # [6nsha256sum /tmp/p24old/so_linger_probe_aarch64
+[37m[261.003726 4:17179869236 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[261.004046 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+d6204efd47d92038cd0528b705e099ade9ce2ecc38428f745e56a91b610d8727  /tmp/p24old/so_linger_probe_aarch64
+[37m[261.010204 4:17179869236 [37mstarry_kernel::task::ops:563] [32mTask(17179869236, "busybox") exit with code: 0[m[m
+~ # [37m[261.010594 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[261.010377 4:17179869236 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+ls -l /tmp/p24old/so_linger_probe_aarch64
+[37m[261.096524 4:21474836532 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[261.096847 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+-rwxr-xr-x    1 root     root        107880 Jan  1 00:04 [1;32m/tmp/p24old/so_linger_probe_aarch64[m
+[37m[261.101934 4:21474836532 [37mstarry_kernel::task::ops:563] [32mTask(21474836532, "busybox") exit with code: 0[m[m
+~ # [37m[261.102307 1:4294967345 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[261.102095 4:21474836532 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
