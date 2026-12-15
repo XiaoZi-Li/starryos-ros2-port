@@ -1,0 +1,94 @@
+
+~ # [6ncat /proc/uptime
+[37m[ 59.815039 4:4294967349 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 59.816381 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+59.82 472.00
+[37m[ 59.824627 4:4294967349 [37mstarry_kernel::task::ops:563] [32mTask(4294967349, "busybox") exit with code: 0[m[m
+[37m[ 59.825063 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 59.824826 4:4294967349 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nuname -a
+[37m[ 59.877016 4:8589934645 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 59.877305 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+Linux starry 10.0.0 10.0.0 aarch64 Linux
+[37m[ 59.882077 4:8589934645 [37mstarry_kernel::task::ops:563] [32mTask(8589934645, "busybox") exit with code: 0[m[m
+[37m[ 59.882502 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 59.882247 4:8589934645 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nip a
+[37m[ 59.939373 4:12884901941 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 59.939671 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host dynamic lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+[37m[ 59.958446 4:12884901941 [37mstarry_kernel::task::ops:563] [32mTask(12884901941, "busybox") exit with code: 0[m[m
+    link/ether 0a:13:88:9c:03:d3 brd ff:ff:ff:ff:ff:ff
+[37m[ 59.958843 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 59.958615 4:12884901941 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /sys/class/net; ls /dev | head -40
+[37m[ 60.042867 4:17179869237 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 60.043160 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ls: /sys/class/net: No such file or directory
+[37m[ 60.052035 4:17179869237 [37mstarry_kernel::task::ops:563] [32mTask(17179869237, "busybox") exit with code: 256[m[m
+[37m[ 60.052463 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[ 60.052233 4:17179869237 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[ 60.055674 4:21474836533 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff590[m[m
+[37m[ 60.062052 5:4294967350 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff590[m[m
+[37m[ 60.062438 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 60.064044 4:21474836533 [37mstarry_kernel::task::ops:563] [32mTask(21474836533, "busybox") exit with code: 0[m[m
+[37m[ 60.064468 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 60.064218 4:21474836533 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+axivc
+axivc_publisher_0
+axivc_publisher_1
+axivc_publisher_10
+axivc_publisher_11
+axivc_publisher_12
+axivc_publisher_13
+axivc_publisher_14
+axivc_publisher_15
+axivc_publisher_2
+axivc_publisher_3
+axivc_publisher_4
+axivc_publisher_5
+axivc_publisher_6
+axivc_publisher_7
+axivc_publisher_8
+axivc_publisher_9
+axivc_subscriber_0
+axivc_subscriber_1
+axivc_subscriber_10
+axivc_subscriber_11
+axivc_subscriber_12
+axivc_subscriber_13
+axivc_subscriber_14
+axivc_subscriber_15
+axivc_subscriber_2
+[37m[ 60.070781 5:4294967350 [37mstarry_kernel::task::ops:563] [32mTask(4294967350, "busybox") exit with code: 0[m[m
+axivc_subscriber_3
+[37m[ 60.071067 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+axivc_subscriber_4
+[37m[ 60.070950 5:4294967350 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+axivc_subscriber_5
+axivc_subscriber_6
+axivc_subscriber_7
+axivc_subscriber_8
+axivc_subscriber_9
+bus
+console
+cpu_dma_latency
+dma_heap
+dri
+fd
+full
+~ # [6ndmesg | tail -30
+[37m[ 60.125355 4:8589934646 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff730[m[m
+[37m[ 60.129909 4:8589934646 [37mstarry_kernel::task::ops:563] [32mTask(8589934646, "busybox") exit with code: 0[m[m
+[37m[ 60.130672 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 60.130075 4:8589934646 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[ 60.130781 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 60.130251 4:25769803829 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff730[m[m
+StarryOS kernel log buffer initialized
+[37m[ 60.137760 4:25769803829 [37mstarry_kernel::task::ops:563] [32mTask(25769803829, "busybox") exit with code: 0[m[m
+[37m[ 60.138073 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 60.137941 4:25769803829 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

@@ -1,0 +1,42 @@
+
+~ # [6nls -la /sys/bus/usb/devices; ls -la /dev/bus/usb/001
+[37m[2555.617205 4:124554051637 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[2555.617521 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+total 0
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34m.[m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34m..[m
+[37m[2555.623252 4:124554051637 [37mstarry_kernel::task::ops:563] [32mTask(124554051637, "busybox") exit with code: 0[m[m
+lrw-rw-rw-    1 root     root             0 Jan  1 00:00 [1;36musb1[m -> [1;34m../device-nodes/usb1[m
+[37m[2555.623644 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2555.623421 4:124554051637 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2555.627530 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2555.627193 4:128849018933 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+total 0
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34m.[m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34m..[m
+[37m[2555.633484 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+crw-rw-rw-    1 root     root      189,   0 Jan  1 00:00 [1;35m001[m
+[37m[2555.633103 4:128849018933 [37mstarry_kernel::task::ops:563] [32mTask(128849018933, "busybox") exit with code: 0[m[m
+~ # [37m[2555.633265 4:128849018933 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls -la /sys/bus/usb/devices/usb1 | head -50
+[37m[2555.718920 4:133143986229 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff730[m[m
+[37m[2555.722685 5:34359738422 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff730[m[m
+[37m[2555.723056 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2555.725001 4:133143986229 [37mstarry_kernel::task::ops:563] [32mTask(133143986229, "busybox") exit with code: 0[m[m
+[37m[2555.725411 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2555.725173 4:133143986229 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+lrw-rw-rw-    1 root     root             0 Jan  1 00:00 /sys/bus/usb/devices/usb1 -> ../device-nodes/usb1
+[37m[2555.726939 5:34359738422 [37mstarry_kernel::task::ops:563] [32mTask(34359738422, "busybox") exit with code: 0[m[m
+~ # [37m[2555.727211 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[2555.727105 5:34359738422 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+cat /sys/bus/usb/devices/usb1/idVendor /sys/bus/usb/devices/usb1/idProduct /
+sys/bus/usb/devices/usb1/product 2>&1
+[37m[2555.854049 4:38654705718 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[2555.854382 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+1d6b
+0003
+cat: can't open '/sys/bus/usb/devices/usb1/product': No such file or directory
+[37m[2555.859031 4:38654705718 [37mstarry_kernel::task::ops:563] [32mTask(38654705718, "busybox") exit with code: 256[m[m
+[37m[2555.859431 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[2555.859200 4:38654705718 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

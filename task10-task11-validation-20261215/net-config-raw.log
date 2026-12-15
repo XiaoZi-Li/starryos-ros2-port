@@ -1,0 +1,33 @@
+
+~ # [6nip addr add 169.254.38.73/16 dev eth0; echo IP_ADD_EXIT:$?
+[37m[ 83.639411 4:30064771125 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 83.639715 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 83.644372 4:30064771125 [37mstarry_kernel::task::ops:563] [32mTask(30064771125, "busybox") exit with code: 0[m[m
+[37m[ 83.644761 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[ 83.644553 4:30064771125 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+IP_ADD_EXIT:0
+~ # [6nip link set eth0 up; echo LINK_EXIT:$?
+[37m[ 83.717160 4:34359738421 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 83.717473 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[ 83.722853 4:34359738421 [37mstarry_kernel::task::ops:563] [32mTask(34359738421, "busybox") exit with code: 0[m[m
+[37m[ 83.723286 5:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+LINK_EXIT:0
+[37m[ 83.723026 4:34359738421 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6nip a show dev eth0
+[37m[ 83.765162 4:38654705717 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 83.765453 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+    link/ether 0a:13:88:9c:03:d3 brd ff:ff:ff:ff:ff:ff
+[37m[ 83.771165 4:38654705717 [37mstarry_kernel::task::ops:563] [32mTask(38654705717, "busybox") exit with code: 0[m[m
+    inet 169.254.38.73/16 brd 169.254.255.255 scope global dynamic eth0
+[37m[ 83.771539 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 83.771336 4:38654705717 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nip route
+[37m[ 83.808392 4:42949673013 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 83.808772 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ip: RTNETLINK answers: Invalid argument
+ip: dump terminated
+[37m[ 83.813285 4:42949673013 [37mstarry_kernel::task::ops:563] [32mTask(42949673013, "busybox") exit with code: 256[m[m
+[37m[ 83.813684 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 83.813460 4:42949673013 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

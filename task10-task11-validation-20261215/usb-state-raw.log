@@ -1,0 +1,76 @@
+
+~ # [6nls /sys/bus 2>&1
+[37m[2548.559764 4:81604378677 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[2548.560059 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;34mevent_source[m  [1;34mplatform[m      [1;34musb[m
+[37m[2548.564650 4:81604378677 [37mstarry_kernel::task::ops:563] [32mTask(81604378677, "busybox") exit with code: 0[m[m
+[37m[2548.565107 6:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[2548.564820 4:81604378677 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls -l /dev/bus 2>&1; ls -l /dev/bus/usb 2>&1
+[37m[2548.615579 4:85899345973 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[2548.615890 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+total 0
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34musb[m
+[37m[2548.625791 4:85899345973 [37mstarry_kernel::task::ops:563] [32mTask(85899345973, "busybox") exit with code: 0[m[m
+[37m[2548.626271 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2548.625971 4:85899345973 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.629987 4:90194313269 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[2548.630290 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+total 0
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 [1;34m001[m
+[37m[2548.635892 4:90194313269 [37mstarry_kernel::task::ops:563] [32mTask(90194313269, "busybox") exit with code: 0[m[m
+[37m[2548.636274 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[2548.636055 4:90194313269 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /sys/bus/usb/devices 2>&1; ls /sys/devices/platform 2>&1 | grep -i -E usb
+|xhci|dwc|phy || true
+[37m[2548.737980 4:94489280565 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[2548.738310 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;36musb1[m
+[37m[2548.742875 4:94489280565 [37mstarry_kernel::task::ops:563] [32mTask(94489280565, "busybox") exit with code: 0[m[m
+[37m[2548.743316 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2548.743044 4:94489280565 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.746981 4:98784247861 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff3f0[m[m
+[37m[2548.751357 5:25769803830 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff3f0[m[m
+[37m[2548.753013 4:98784247861 [37mstarry_kernel::task::ops:563] [32mTask(98784247861, "busybox") exit with code: 0[m[m
+[37m[2548.753174 4:98784247861 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.755851 4:103079215157 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff3f0[m[m
+/bin/sh: xhci: not found
+[37m[2548.757070 4:103079215157 [37mstarry_kernel::task::ops:563] [32mTask(103079215157, "busybox") exit with code: 32512[m[m
+[37m[2548.757263 4:103079215157 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.760210 4:107374182453 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff3f0[m[m
+/bin/sh: dwc: not found
+[37m[2548.761505 4:107374182453 [37mstarry_kernel::task::ops:563] [32mTask(107374182453, "busybox") exit with code: 32512[m[m
+[37m[2548.761697 4:107374182453 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.764347 4:111669149749 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff3f0[m[m
+[37m[2548.764734 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+/bin/sh: [37m[2548.765782 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+phy: not found[37m[2548.765456 4:111669149749 [37mstarry_kernel::task::ops:563] [32mTask(111669149749, "busybox") exit with code: 32512[m[m
+
+[37m[2548.765576 5:25769803830 [37mstarry_kernel::task::ops:563] [32mTask(25769803830, "busybox") exit with code: 256[m[m
+~ # [37m[2548.764842 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[6n[37m[2548.765835 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2548.765640 4:111669149749 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.765727 5:25769803830 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.764906 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2548.764955 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ls -l /sys/kernel/debug 2>&1 | head; head -30 /sys/kernel/debug/usb/devices 
+2>&1
+[37m[2548.848771 4:30064771126 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff590[m[m
+[37m[2548.852474 5:115964117045 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff590[m[m
+[37m[2548.852840 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2548.855398 4:30064771126 [37mstarry_kernel::task::ops:563] [32mTask(30064771126, "busybox") exit with code: 0[m[m
+[37m[2548.855808 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+total 0
+[37m[2548.855551 4:30064771126 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+-rw-rw-rw-    1 root     root             0 Jan  1 00:00 net_queue
+[37m[2548.857067 5:115964117045 [37mstarry_kernel::task::ops:563] [32mTask(115964117045, "busybox") exit with code: 0[m[m
+drwxr-xr-x    1 root     root             0 Jan  1 00:00 tracing
+[37m[2548.857336 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2548.860765 4:120259084341 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[2548.857236 5:115964117045 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2548.861053 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+head: /sys/kernel/debug/usb/devices: No such file or directory
+[37m[2548.865077 4:120259084341 [37mstarry_kernel::task::ops:563] [32mTask(120259084341, "busybox") exit with code: 256[m[m
+[37m[2548.865531 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[2548.865280 4:120259084341 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

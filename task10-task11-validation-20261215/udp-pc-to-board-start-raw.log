@@ -1,0 +1,17 @@
+
+~ # [6nchmod +x /tmp/t10udp/udp_seq_test; rm -f /tmp/t10udp/recv_out.txt /tmp/t10ud
+p/recv_err.txt; /tmp/t10udp/udp_seq_test recv 9002 15 >/tmp/t10udp/recv_out.txt 
+2>/tmp/t10udp/recv_err.txt & echo RECV_STARTED
+[37m[845.196747 4:17179869240 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[845.197060 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[845.200705 4:17179869240 [37mstarry_kernel::task::ops:563] [32mTask(17179869240, "busybox") exit with code: 0[m[m
+[37m[845.201166 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[845.200887 4:17179869240 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[845.205336 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[845.205047 4:21474836536 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[845.209046 4:21474836536 [37mstarry_kernel::task::ops:563] [32mTask(21474836536, "busybox") exit with code: 0[m[m
+[37m[845.209526 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[845.209218 4:21474836536 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[845.212799 4:25769803832 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff450[m[m
+RECV_STARTED
+~ # [6n[37m[845.215757 4:25769803832 [37max_net::udp:453] [32mUDP socket #0: bound on *:9002[m[m

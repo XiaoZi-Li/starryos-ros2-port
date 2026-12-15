@@ -1,0 +1,9 @@
+
+~ # [6ncat /proc/net/arp
+[37m[941.882896 4:42949673016 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[941.883246 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+IP address       HW type     Flags       HW address            Mask     Device
+169.254.38.72    0x1        0x2        08:bf:b8:c4:0a:32     *        eth0
+[37m[941.887046 4:42949673016 [37mstarry_kernel::task::ops:563] [32mTask(42949673016, "busybox") exit with code: 0[m[m
+~ # [37m[941.887439 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[941.887220 4:42949673016 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m

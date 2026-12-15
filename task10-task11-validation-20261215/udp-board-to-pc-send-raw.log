@@ -1,0 +1,11 @@
+
+~ # [6n/tmp/t10udp/udp_seq_test send 169.254.38.72 9001 1000; echo SEND_EXIT:$?
+[37m[895.392223 4:38654705720 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[895.392534 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[895.393604 4:38654705720 [37max_net::udp:453] [32mUDP socket #0: bound on *:49152[m[m
+SENT 100 packets (512B each) to 169.254.38.72:9001
+[37m[895.503323 5:38654705720 [37mstarry_kernel::task::ops:563] [32mTask(38654705720, "udp_seq_test") exit with code: 0[m[m
+SEND_EXIT:0
+[37m[895.503741 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[895.503489 5:38654705720 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

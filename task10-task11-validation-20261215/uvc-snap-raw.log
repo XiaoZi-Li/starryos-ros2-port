@@ -1,0 +1,23 @@
+
+~ # [6nchmod +x /tmp/t11snap/snap-musl; /tmp/t11snap/snap-musl 1e45 8022 1280 720 3
+0 /tmp/t11snap/frame1.jpg; echo SNAP_EXIT:$?
+[37m[2455.402928 4:73014444085 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[2455.403270 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[2455.406874 4:73014444085 [37mstarry_kernel::task::ops:563] [32mTask(73014444085, "busybox") exit with code: 0[m[m
+[37m[2455.407360 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[2455.407053 4:73014444085 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[2455.410880 4:77309411381 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[2455.411198 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+request=1e45:8022 MJPEG 1280x720 30 fps
+step=init
+[37m[2455.414617 5:60129542200 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x18f70, sp=0x5bad0[m[m
+step=find
+find: No such device (-4)
+step=release
+[37m[2455.416281 5:60129542200 [37mstarry_kernel::task::ops:563] [32mTask(60129542200, "snap-musl") exit with code: 0[m[m
+UVC_SNAP_FAIL[37m[2455.416708 7:77309411381 [37mstarry_kernel::task::ops:563] [32mTask(77309411381, "snap-musl") exit with code: 256[m[m
+
+[37m[2455.417194 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+SNAP_EXIT:1
+[37m[2455.416863 7:77309411381 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6n
