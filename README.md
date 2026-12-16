@@ -45,6 +45,8 @@
 
 PR #40 与网页上位机进展（2026-12-16 中午）：把 PR #40（`24b80220`）合并到最新 integration（含 #9/#31）再叠 #41 与任务 2 测试，分支 `task10/pr40-plus-pr41-validation`，HEAD `5845c71b`，构建镜像 SHA-256 `87c3adf8…5a35` 并已写入 SD 卡。启动后双 USB 根 hub 均出现：上层相机 `1e45:8022`、下层 Hub `1a40:0101`、Wi-Fi 模块 `a69c:8d80`；底盘 ESP32-C3 `303a:1001` 仍未枚举。已实现板端 `board-agent`（8081 返回主板/网口/USB JSON）和 PC 端 Flask 网页上位机（`http://127.0.0.1:8000`），页面展示 1280×720 MJPEG 实时画面（约 30 fps）、主板温度/内存/负载、eth0 状态/速率/错误计数和 USB 设备列表，已用无头浏览器截图验证，见 [PR #40 验证与网页上位机](task10-task11-validation-20261216-pr40/README.md) 及 `console-screenshot.png`。
 
+底盘通道与串口排查进展（2026-12-16 下午）：给 ESP32-C3 小板接上 USB-C 数据线到 ROCK 4D 下层 USB-A 口并冷启动后，`303a:1001` 枚举为 `/dev/bus/usb/002/003`，网页上位机 `controller_present` 为 true。新增板端 `chassis-agent`（8082，USBFS CDC）与网页底盘控制卡片，`INIT`/`CONFIG`/`GET_STATUS`/`STOP` 已验证，初始化后为 READY，带 500 ms 无指令自动停车；未经确认未记录实车运动测试。串口方面原版 ESP32 固件同时写 USB CDC 与硬件 UART0（GPIO20/21，115200），但当前 StarryOS 只启用 `ttyS0`；已准备打开 UART2/3/4/7/10 的探针内核与 DTB（补丁和配置见 `task10-task11-validation-20261216-pr40/uart-probe/`），待写卡上板确认扩展板是否存在 ESP32 UART0 到主板的直连通道。板载 Wi-Fi 经查为 USB AIC8800，现有 tgoskits 只有 SG2002 SDIO 驱动，暂无可用无线方案。
+
 ## 任务总表
 
 | 阶段 | 任务 | 状态 | 记录 |

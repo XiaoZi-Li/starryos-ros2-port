@@ -1,0 +1,89 @@
+===== uname -a =====
+uname -a
+[6761.443516 4:115964117043 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff6a0
+[6761.443833 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+Linux starry 10.0.0 10.0.0 aarch64 Linux
+[6761.447697 4:115964117043 starry_kernel::task::ops:563] Task(115964117043, "busybox") exit with code: 0
+[6761.448099 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+~ # [6761.447866 4:115964117043 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+
+===== cat /proc/version 2>&1 =====
+cat /proc/version 2>&1
+[6761.483877 4:120259084339 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff6a0
+[6761.484153 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+cat: can't open '/proc/version': No such file or directory
+[6761.488075 4:120259084339 starry_kernel::task::ops:563] Task(120259084339, "busybox") exit with code: 256
+[6761.488480 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+~ # [6761.488247 4:120259084339 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+
+===== cat /proc/cmdline =====
+cat /proc/cmdline
+[6761.529891 4:124554051635 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff6a0
+[6761.530195 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+console=ttyS0,1500000n8 earlycon=uart8250,mmio32,0x2ad40000 root=PARTUUID=efcbf9e7-03 rootfstype=ext4 rootwait rw init=/bin/sh chenlong.kernel=rk3576-npu-fixed-62ecd85168 androidboot.fwver=ddr-v1.10-9071d8ccd4,bl31-v1.19,uboot-17.09-62-6-01/13/2026
+[6761.533984 4:124554051635 starry_kernel::task::ops:563] Task(124554051635, "busybox") exit with code: 0
+~ # [6761.534403 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+[6761.534149 4:124554051635 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+
+===== ls -la /sys/bus/usb/devices /sys/class/usb_host /sys/class/phy /sys/class/video4linux /dev/video* /dev/media* 2>&1 =====
+ls -la /sys/bus/usb/devices /sys/class/usb_host /sys/class/phy /sys/class/vi
+deo4linux /dev/video* /dev/media* 2>&1
+[6761.698547 4:128849018931 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff6a0
+[6761.698846 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+ls: /sys/bus/usb/devices: No such file or directory
+ls: /sys/class/usb_host: No such file or directory
+[6761.703302 4:128849018931 starry_kernel::task::ops:563] Task(128849018931, "busybox") exit with code: 256
+ls: /sys/class/phy: No such file or directory
+[6761.703713 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+ls: /sys/class/video4linux: No such file or directory
+[6761.703471 4:128849018931 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+ls: /dev/video*: No such file or directory
+ls: /dev/media*: No such file or directory
+~ # 
+===== ip link 2>&1 =====
+ip link 2>&1
+[6761.764901 4:133143986227 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff6a0
+[6761.765202 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+[6761.778095 4:133143986227 starry_kernel::task::ops:563] Task(133143986227, "busybox") exit with code: 0
+~ # [6761.778513 5:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+[6761.778265 4:133143986227 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+
+===== for x in /sys/class/net/*; do echo "$(basename "$x") $(cat "$x/address" 2>/dev/null) $(cat "$x/operstate" 2>/dev/null)"; done =====
+for x in /sys/class/net/*; do echo "$(basename "$x") $(cat "$x/address" 2>/d
+ev/null) $(cat "$x/operstate" 2>/dev/null)"; done
+[6761.908973 4:137438953523 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff290
+[6761.914163 4:137438953523 starry_kernel::task::ops:563] Task(137438953523, "busybox") exit with code: 0
+[6761.914266 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+[6761.914349 4:137438953523 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+[6761.914638 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+[6761.917222 4:141733920819 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff290
+[6761.921990 4:141733920819 starry_kernel::task::ops:563] Task(141733920819, "busybox") exit with code: 256
+[6761.922107 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+[6761.922179 4:141733920819 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+[6761.922437 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+[6761.924997 4:146028888115 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff290
+[6761.929468 4:146028888115 starry_kernel::task::ops:563] Task(146028888115, "busybox") exit with code: 256
+[6761.929586 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+*  
+[6761.930005 2:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+~ # [6761.929655 4:146028888115 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+
+===== dmesg 2>/dev/null | grep -Ei "usb|xhci|dwc|phy|uvc|video|r8169|stmmac|ethernet" | tail -n 25 =====
+dmesg 2>/dev/null | grep -Ei "usb|xhci|dwc|phy|uvc|video|r8169|stmmac|ethern
+et" | tail -n 25
+[6762.050479 4:150323855411 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff730
+[6762.053695 5:137438953524 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff730
+[6762.055541 4:150323855411 starry_kernel::task::ops:563] Task(150323855411, "busybox") exit with code: 0
+[6762.055759 4:150323855411 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+[6762.057037 4:154618822707 starry_kernel::task::user:83] Enter user space: ip=0x6014839c, sp=0x3fffffff730
+[6762.057468 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+[6762.057577 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+[6762.061317 5:137438953524 starry_kernel::task::ops:563] Task(137438953524, "busybox") exit with code: 256
+[6762.061616 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(0x0)
+~ # [6762.061547 4:154618822707 starry_kernel::task::ops:563] Task(154618822707, "busybox") exit with code: 0
+[6762.061501 5:137438953524 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+[6762.061821 1:4294967345 starry_kernel::syscall::task::wait:380] sys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)
+[6762.061728 4:154618822707 starry_kernel::task::signal:763] Send signal SIGCHLD to process 1
+

@@ -1,0 +1,104 @@
+[37m[9426.105096 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.159574 3:25769803839 [37max_net::listen_table:277] [33mslow SYN queue enumeration: index = 1, len = 2![m[m
+[37m[9426.183216 4:22690312224830 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[9426.193643 4:22690312224830 [37mstarry_kernel::task::ops:563] [32mTask(22690312224830, "busybox") exit with code: 0[m[m
+[37m[9426.193774 3:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 5317, options: WaitPidOptions(0x0)[m[m
+[37m[9426.193830 4:22690312224830 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+[37m[9426.205208 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.305307 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.405421 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.505539 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.605653 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.705769 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.805885 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.905994 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9426.998142 3:25769803839 [37max_net::listen_table:277] [33mslow SYN queue enumeration: index = 1, len = 2![m[m
+[37m[9427.006108 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.021253 4:22694607192126 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[9427.031680 4:22694607192126 [37mstarry_kernel::task::ops:563] [32mTask(22694607192126, "busybox") exit with code: 0[m[m
+[37m[9427.031931 2:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 5318, options: WaitPidOptions(0x0)[m[m
+[37m[9427.031866 4:22694607192126 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+[37m[9427.106217 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.206323 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+
+~ # [6n[37m[9427.306420 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.406520 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.506628 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.606825 7:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.706931 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.807048 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9427.836218 2:25769803839 [37max_net::listen_table:277] [33mslow SYN queue enumeration: index = 1, len = 2![m[m
+[37m[9427.860608 4:22698902159422 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[9427.871076 4:22698902159422 [37mstarry_kernel::task::ops:563] [32mTask(22698902159422, "busybox") exit with code: 0[m[m
+[37m[9427.871218 2:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 5319, options: WaitPidOptions(0x0)[m[m
+[37m[9427.871285 4:22698902159422 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+[37m[9427.907221 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.007377 2:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.107553 3:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.207668 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.307781 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.407896 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.508005 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.608114 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.676512 2:25769803839 [37max_net::listen_table:277] [33mslow SYN queue enumeration: index = 1, len = 2![m[m
+[37m[9428.699043 4:22703197126718 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[9428.708229 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.709592 4:22703197126718 [37mstarry_kernel::task::ops:563] [32mTask(22703197126718, "busybox") exit with code: 0[m[m
+[37m[9428.709727 2:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 5320, options: WaitPidOptions(0x0)[m[m
+[37m[9428.709781 4:22703197126718 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+[37m[9428.808418 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9428.908539 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.008654 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.108774 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.208882 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.308992 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.409108 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.509223 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.517868 2:25769803839 [37max_net::listen_table:277] [33mslow SYN queue enumeration: index = 1, len = 2![m[m
+[37m[9429.543532 4:22707492094014 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[9429.553987 4:22707492094014 [37mstarry_kernel::task::ops:563] [32mTask(22707492094014, "busybox") exit with code: 0[m[m
+[37m[9429.554118 2:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 5321, options: WaitPidOptions(0x0)[m[m
+[37m[9429.554176 4:22707492094014 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+[37m[9429.609321 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.709424 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+[37m[9429.809539 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+cat /proc/uptime
+[37m[9429.878753 4:22711787061310 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[9429.879083 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+9429.88 75432.00
+[37m[9429.883470 4:22711787061310 [37mstarry_kernel::task::ops:563] [32mTask(22711787061310, "busybox") exit with code: 0[m[m
+[37m[9429.883927 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[9429.883682 4:22711787061310 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n[37m[9429.909653 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+ls /sys/bus/usb/devices
+[37m[9429.950849 4:22716082028606 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[9429.951204 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;36m1-2[m   [1;36m2-2[m   [1;36m2-3[m   [1;36musb1[m  [1;36musb2[m
+[37m[9429.956751 4:22716082028606 [37mstarry_kernel::task::ops:563] [32mTask(22716082028606, "busybox") exit with code: 0[m[m
+[37m[9429.957223 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[9429.956969 4:22716082028606 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /dev/bus/usb/001
+[37m[9429.990138 4:22720376995902 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[9429.990439 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;35m001[m  [1;35m002[m
+[37m[9429.995294 4:22720376995902 [37mstarry_kernel::task::ops:563] [32mTask(22720376995902, "busybox") exit with code: 0[m[m
+~ # [37m[9429.995804 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[9429.995494 4:22720376995902 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[9430.009769 0:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+ls /dev/bus/usb/002
+[37m[9430.066082 4:22724671963198 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[9430.066425 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;35m001[m  [1;35m002[m  [1;35m003[m
+[37m[9430.071603 4:22724671963198 [37mstarry_kernel::task::ops:563] [32mTask(22724671963198, "busybox") exit with code: 0[m[m
+[37m[9430.072078 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[9430.071831 4:22724671963198 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n/tmp/t11esp/esp-status -[37m[9430.109884 1:8589934638 [37mstarry_kernel::pseudofs::usbfs::manager:775] [33musbfs: refresh probe failed on bus 2: InterfaceBroken[m[m
+-get-status 2>&1; echo ESP_EXIT:$?
+[37m[9430.171015 4:22728966930494 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+/bin/sh: [37m[9430.171351 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+/tmp/t11esp/esp-status: not found[37m[9430.171929 4:22728966930494 [37mstarry_kernel::task::ops:563] [32mTask(22728966930494, "busybox") exit with code: 32512[m[m
+
+[37m[9430.172354 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+ESP_EXIT:127
+[37m[9430.172121 4:22728966930494 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6n

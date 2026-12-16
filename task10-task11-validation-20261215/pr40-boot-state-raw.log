@@ -1,0 +1,41 @@
+
+~ # [6ncat /proc/uptime
+[37m[ 22.864666 4:4294967350 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 22.865815 5:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+22.87 176.00
+[37m[ 22.874903 4:4294967350 [37mstarry_kernel::task::ops:563] [32mTask(4294967350, "busybox") exit with code: 0[m[m
+[37m[ 22.875252 5:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 22.875072 4:4294967350 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nip a
+[37m[ 22.918814 4:8589934646 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 22.919094 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host dynamic lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+[37m[ 22.937960 4:8589934646 [37mstarry_kernel::task::ops:563] [32mTask(8589934646, "busybox") exit with code: 0[m[m
+    link/ether 0a:13:88:9c:03:d3 brd ff:ff:ff:ff:ff:ff
+[37m[ 22.938379 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 22.938132 4:8589934646 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /sys/bus/usb/devices
+[37m[ 22.990463 4:12884901942 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 22.990783 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;36m1-2[m   [1;36m2-2[m   [1;36m2-3[m   [1;36musb1[m  [1;36musb2[m
+[37m[ 22.998288 4:12884901942 [37mstarry_kernel::task::ops:563] [32mTask(12884901942, "busybox") exit with code: 0[m[m
+[37m[ 22.998688 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 22.998462 4:12884901942 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /dev/bus/usb/001
+[37m[ 23.068390 4:17179869238 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 23.068699 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;35m001[m  [1;35m002[m
+[37m[ 23.073347 4:17179869238 [37mstarry_kernel::task::ops:563] [32mTask(17179869238, "busybox") exit with code: 0[m[m
+[37m[ 23.073737 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 23.073513 4:17179869238 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls -l /dev/ttyUSB0
+[37m[ 23.136008 4:21474836534 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 23.136335 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+crw-rw-rw-    1 root     root      188,   0 Jan  1 00:00 [1;35m/dev/ttyUSB0[m
+[37m[ 23.148316 4:21474836534 [37mstarry_kernel::task::ops:563] [32mTask(21474836534, "busybox") exit with code: 0[m[m
+[37m[ 23.148736 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 23.148486 4:21474836534 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

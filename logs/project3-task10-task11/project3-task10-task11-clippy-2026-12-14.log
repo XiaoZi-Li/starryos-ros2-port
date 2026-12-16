@@ -1,0 +1,26 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+     Running `target/debug/tg-xtask clippy --package dwmac4 --package rockchip-soc`
+clippy started at: 2026-12-14 15:40:16 +0800
+running clippy for 2 package(s) with 2 check(s) from /home/ljorjin/starry-work/tgoskits-task10-11
+[1/2] dwmac4 (base)
+          cd /home/ljorjin/starry-work/tgoskits-task10-11 && cargo clippy --no-deps -p dwmac4 -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
+ok: dwmac4 (base)
+[2/2] rockchip-soc (base)
+          cd /home/ljorjin/starry-work/tgoskits-task10-11 && cargo clippy --no-deps -p rockchip-soc -- -D warnings
+warning: unused dependency `dma-api`
+  --> drivers/soc/rockchip/rockchip-soc/Cargo.toml:16:1
+   |
+16 | dma-api = { workspace = true }
+   | ^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `dma-api`
+warning: `rockchip-soc` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.20s
+ok: rockchip-soc (base)
+clippy summary: 2 package(s), 2 check(s), 2 package(s) passed, 0 package(s) failed, 0 package(s) skipped
+passed checks: 2, failed checks: 0, skipped checks: 0
+clippy finished at: 2026-12-14 15:40:17 +0800
+clippy elapsed: 802ms
+all clippy checks passed

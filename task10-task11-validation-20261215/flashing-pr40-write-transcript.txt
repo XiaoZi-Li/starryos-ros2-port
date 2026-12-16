@@ -1,0 +1,15 @@
+preflight disk=2 size=4026531840 bus=USB signature=efcbf9e7 system=False boot=False
+verified staging source hash=87c3adf8f5f2217ead9d21c903c8a4767e3150a03b8471a6b3b95374cab75a35
+copy completed with WriteThrough and Flush(true)
+readback hash=87c3adf8f5f2217ead9d21c903c8a4767e3150a03b8471a6b3b95374cab75a35
+written bytes=10973184
+other file boot.cmd unchanged=True
+other file boot.scr unchanged=True
+other file boot-direct.cmd unchanged=True
+other file boot-direct.scr unchanged=True
+other file entry.bin unchanged=True
+other file rock-4d.dtb unchanged=True
+other file rock-4d-direct.dtb unchanged=True
+other file starry.itb unchanged=True
+volume_cache_flushed=True
+WRITE_OK

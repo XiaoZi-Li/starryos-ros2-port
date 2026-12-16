@@ -181,6 +181,20 @@
     .footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 4px 2px; color: #6e8d8c; font: 10px var(--mono); letter-spacing: .3px; }
     .footer b { color: #a9c6c3; font-weight: 500; }
     @keyframes breathe { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+    .chassis-actions { display: flex; gap: 8px; margin: 10px 0 8px; }
+    .chassis-actions .btn { flex: 1; cursor: pointer; }
+    .chassis-actions .btn:disabled, .dir-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .chassis-speed { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 11px; color: #9fb7b5; }
+    .chassis-speed input[type=range] { flex: 1; accent-color: #38e0c3; }
+    .chassis-safety { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #ffcf8a; margin: 4px 0 8px; }
+    .chassis-safety input { accent-color: #ffb454; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 48px); gap: 8px; justify-content: center; margin: 8px 0 12px; }
+    .dir-btn { border: 1px solid rgba(56,224,195,.25); background: rgba(56,224,195,.08); color: #dff7f2; border-radius: 12px; font-size: 18px; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; }
+    .dir-btn:active { background: rgba(56,224,195,.22); }
+    #dirUp { grid-column: 2; grid-row: 1; }
+    #dirLeft { grid-column: 1; grid-row: 2; }
+    #dirDown { grid-column: 2; grid-row: 2; }
+    #dirRight { grid-column: 3; grid-row: 2; }
     @media (max-width: 1180px) { .layout { grid-template-columns: 1fr; } .sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sidebar .card:first-child { grid-column: 1 / -1; } }
     @media (max-width: 760px) { body { padding: 12px; } .topbar { align-items: flex-start; flex-direction: column; } .top-status { justify-content: flex-start; } .bottom-grid, .cap-grid, .sidebar { grid-template-columns: 1fr; } .sidebar .card:first-child { grid-column: auto; } .video-stage { min-height: 220px; } .video-zoom { gap: 12px 20px; } }
   </style>
@@ -266,6 +280,27 @@
       </section>
 
       <aside class="sidebar">
+        <article class="card">
+          <div class="card-head"><div><span class="kicker">CHASSIS / CONTROL</span><h3>底盘控制</h3></div><span class="chip" id="chassisChip">检测中</span></div>
+          <div class="chassis-actions">
+            <button class="btn" id="chassisInitBtn" type="button">初始化底盘</button>
+            <button class="btn" id="chassisStopBtn" type="button">急停</button>
+          </div>
+          <label class="chassis-safety"><input type="checkbox" id="chassisSafety"> 已架空车轮 / 场地安全，允许发送运动指令</label>
+          <div class="kv"><span>控制器状态</span><b id="chassisState">--</b></div>
+          <div class="kv"><span>左右轮转速</span><b id="chassisRpm">--</b></div>
+          <div class="kv"><span>编码器计数</span><b id="chassisEnc">--</b></div>
+          <div class="kv wide"><span>最近错误</span><b id="chassisErr" style="color:#9fe8d4">--</b></div>
+          <div class="chassis-speed"><span>速度</span><input type="range" id="chassisSpeed" min="5" max="60" step="1" value="20"><b id="chassisSpeedVal">20</b></div>
+          <div class="dpad">
+            <button class="dir-btn" id="dirUp" type="button" disabled>↑</button>
+            <button class="dir-btn" id="dirLeft" type="button" disabled>←</button>
+            <button class="dir-btn" id="dirDown" type="button" disabled>↓</button>
+            <button class="dir-btn" id="dirRight" type="button" disabled>→</button>
+          </div>
+          <div class="sub" style="text-align:center">按住方向键持续发送，松开或断开立即停车（板端 500ms 超时兜底）</div>
+        </article>
+
         <article class="card">
           <div class="card-head"><div><span class="kicker">SYSTEM / BOARD</span><h3>主板状态</h3></div><span class="chip ok" id="boardChip">ONLINE</span></div>
           <div class="system-grid">
@@ -374,12 +409,123 @@
       });
     }
 
+    let chassisArmed = false;
+    let chassisOnline = false;
+    let activeDir = null;
+    let driveTimer = null;
+
+    async function postJson(url, body) {
+      const opts = { method: 'POST', cache: 'no-store' };
+      if (body !== undefined) {
+        opts.headers = { 'Content-Type': 'application/json' };
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      return data;
+    }
+
+    function chassisCanDrive() {
+      return !!(chassisArmed && chassisOnline && $('chassisSafety').checked);
+    }
+
+    function chassisButtonIds() { return ['dirUp', 'dirDown', 'dirLeft', 'dirRight']; }
+
+    function updateChassisButtons() {
+      const on = chassisCanDrive();
+      chassisButtonIds().forEach((id) => { const el = $(id); if (el) el.disabled = !on; });
+      if (!on && activeDir !== null) releaseDrive();
+    }
+
+    function driveVector(dir, speed) {
+      if (dir === 'up') return { left: -speed, right: -speed };
+      if (dir === 'down') return { left: speed, right: speed };
+      if (dir === 'left') return { left: speed, right: -speed };
+      if (dir === 'right') return { left: -speed, right: speed };
+      return { left: 0, right: 0 };
+    }
+
+    function stopChassis() {
+      fetch('/api/chassis/stop', { method: 'POST', cache: 'no-store' }).catch(() => {});
+    }
+
+    function releaseDrive() {
+      if (driveTimer) { clearInterval(driveTimer); driveTimer = null; }
+      if (activeDir !== null) {
+        activeDir = null;
+        stopChassis();
+      }
+    }
+
+    function startDrive(dir) {
+      if (!chassisCanDrive()) return;
+      activeDir = dir;
+      if (driveTimer) clearInterval(driveTimer);
+      const tick = async () => {
+        if (!chassisCanDrive() || activeDir === null) { releaseDrive(); return; }
+        const speed = Number($('chassisSpeed').value) || 0;
+        const v = driveVector(activeDir, speed);
+        try {
+          const r = await postJson('/api/chassis/drive', v);
+          if (!r.ok) {
+            setText('chassisErr', r.last_error || r.error || 'drive failed');
+            releaseDrive();
+          }
+        } catch (err) {
+          setText('chassisErr', String(err));
+          releaseDrive();
+        }
+      };
+      tick();
+      driveTimer = setInterval(tick, 100);
+    }
+
+    function bindDirButton(id, dir) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (!el.disabled) startDrive(dir);
+        try { el.setPointerCapture(e.pointerId); } catch (_) {}
+      });
+      el.addEventListener('pointerup', (e) => { e.preventDefault(); if (activeDir === dir) releaseDrive(); });
+      el.addEventListener('pointercancel', () => { if (activeDir === dir) releaseDrive(); });
+      el.addEventListener('lostpointercapture', () => { if (activeDir === dir) releaseDrive(); });
+      el.addEventListener('contextmenu', (e) => e.preventDefault());
+    }
+    bindDirButton('dirUp', 'up');
+    bindDirButton('dirDown', 'down');
+    bindDirButton('dirLeft', 'left');
+    bindDirButton('dirRight', 'right');
+
+    $('chassisSafety').addEventListener('change', () => {
+      updateChassisButtons();
+      if (!$('chassisSafety').checked) releaseDrive();
+    });
+    $('chassisSpeed').addEventListener('input', () => setText('chassisSpeedVal', $('chassisSpeed').value));
+    $('chassisInitBtn').addEventListener('click', async () => {
+      const btn = $('chassisInitBtn');
+      btn.disabled = true;
+      try {
+        const r = await postJson('/api/chassis/init');
+        setText('chassisErr', r.ok ? '初始化成功' : (r.last_error || r.error || '初始化失败'));
+      } catch (err) {
+        setText('chassisErr', String(err));
+      }
+      btn.disabled = false;
+    });
+    $('chassisStopBtn').addEventListener('click', () => { releaseDrive(); stopChassis(); });
+    window.addEventListener('blur', releaseDrive);
+    document.addEventListener('visibilitychange', () => { if (document.hidden) releaseDrive(); });
+
     async function refreshStatus() {
       try {
         const res = await fetch('/api/status', { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const d = await res.json();
-        const b = d.board || {}, net = d.network || {}, cam = d.camera || {};
+        const b = d.board || {}, net = d.network || {}, cam = d.camera || {}, ch = d.chassis || {};
         const boardOnline = !!(b.updated_at && !b.error);
         const camOnline = !!cam.connected;
         setClass($('pillBoard'), 'online', boardOnline); setClass($('pillBoard'), 'offline', !boardOnline);
@@ -452,6 +598,25 @@
 
         setText('capCamText', camOnline ? '实时画面' : '离线'); setClass($('capCam'), 'warn', !camOnline);
         setText('capCtrlText', d.controller_present ? '已枚举' : '未枚举'); setClass($('capCtrl'), 'warn', !d.controller_present);
+
+        chassisOnline = !!(ch.connected && ch.ok && !ch.error);
+        chassisArmed = !!(ch.connected && ch.armed && ch.ok && !ch.error);
+        setText('chassisState', ch.state_name ? `${ch.state_name}${ch.drive_active ? ' · 驱动中' : ''}` : '--');
+        setText('chassisRpm', ch.connected ? `${ch.rpm0 ?? 0} / ${ch.rpm1 ?? 0} RPM` : '--');
+        setText('chassisEnc', ch.connected ? `${ch.enc0 ?? 0} / ${ch.enc1 ?? 0}` : '--');
+        const chErr = ch.error || ch.last_error || '';
+        setText('chassisErr', ch.error ? '底盘服务离线' : (ch.last_error || (ch.connected ? '通信正常' : '未连接')));
+        $('chassisErr').style.color = chErr ? '#ffb454' : '#9fe8d4';
+        const chChip = $('chassisChip');
+        if (ch.error) {
+          setText('chassisChip', '离线'); setClass(chChip, 'ok', false); setClass(chChip, 'warn', true);
+        } else if (ch.connected) {
+          setText('chassisChip', ch.armed ? 'ARMED' : (ch.state_name || 'UNINIT'));
+          setClass(chChip, 'ok', !!ch.armed); setClass(chChip, 'warn', !ch.armed);
+        } else {
+          setText('chassisChip', '未连接'); setClass(chChip, 'ok', false); setClass(chChip, 'warn', true);
+        }
+        updateChassisButtons();
         const offline = $('videoOffline'); offline.classList.toggle('show', !camOnline);
         setClass($('streamChip'), 'ok', camOnline); setClass($('streamChip'), 'warn', !camOnline);
         setText('streamChip', camOnline ? 'STREAMING' : 'OFFLINE');

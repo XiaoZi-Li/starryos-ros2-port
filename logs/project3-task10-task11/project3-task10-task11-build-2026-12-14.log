@@ -1,0 +1,265 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s
+     Running `target/debug/tg-xtask starry build --preset rock-4d`
+[2026-12-14T07:42:26Z INFO  axbuild::context] Workspace root: /home/ljorjin/starry-work/tgoskits-task10-11
+[2026-12-14T07:42:26Z INFO  axbuild::context] Cargo target directory: /home/ljorjin/starry-work/tgoskits-task10-11/target
+[axbuild] starry build package=starryos target=aarch64-unknown-none-softfloat arch=aarch64 ...
+[axbuild] cargo build package=starryos target=scripts/targets/bare/aarch64-unknown-none-softfloat.json config=<default> ...
+AX_ARCH=aarch64
+AX_LOG=info
+AX_SCHEDULER_TICK_MS=10
+AX_TARGET=aarch64-unknown-none-softfloat
+AX_TASK_STACK_SIZE=262144
+CARGO_UNSTABLE_JSON_TARGET_SPEC=true
+SMP=8
+cargo build -p starryos --target scripts/targets/bare/aarch64-unknown-none-softfloat.json -Z unstable-options --target-dir /home/ljorjin/starry-work/tgoskits-task10-11/target --features ax-driver/list-pci-devices,ax-driver/realtek-rtl8125,ax-driver/rk-gmac,ax-driver/rockchip-dwc-xhci,ax-driver/rockchip-dwmmc,ax-driver/rockchip-sdhci,ax-driver/rockchip-soc,rknpu -Z json-target-spec -Z build-std=core,alloc --config target.aarch64-unknown-none-softfloat.rustflags=["-Cllvm-args=--max-store-memcpy=16", "-Zstack-protector=strong", "-Crelocation-model=pic", "-Clink-args=-pie", "-Clink-args=--gc-sections", "-Clink-args=-znorelro", "-Clink-args=-znostart-stop-gc", "-Clink-args=-Tlinker.x", "-Clink-args=-u _head", "-Cdebuginfo=2", "-Cstrip=none", "-Cforce-frame-pointers=yes", "-D", "warnings"] --bin starryos --release --message-format json-render-diagnostics
+   Compiling compiler_builtins v0.1.160 (/home/ljorjin/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling lwprintf-rs v0.3.3
+   Compiling alloc v0.0.0 (/home/ljorjin/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling thiserror v2.0.21
+   Compiling log v0.4.34
+   Compiling as-any v0.3.2
+   Compiling tock-registers v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling bitflags v2.13.2
+   Compiling ax-sync v0.6.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axsync)
+   Compiling derive_more v2.1.1
+   Compiling byteorder v1.5.0
+   Compiling tock-registers v0.9.0
+   Compiling stable_deref_trait v1.2.1
+   Compiling mbarrier v0.1.3
+   Compiling scopeguard v1.2.0
+   Compiling bit_field v0.10.3
+   Compiling num-align v0.1.0
+   Compiling rdif-def v0.4.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-def)
+   Compiling ax-lazyinit v0.5.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/ax-lazyinit)
+   Compiling trait-ffi v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/trait-ffi/trait-ffi)
+   Compiling lock_api v0.4.14
+   Compiling irq-framework v0.5.0 (/home/ljorjin/starry-work/tgoskits-task10-11/components/irq-framework)
+   Compiling bytemuck v1.25.2
+   Compiling ax-memory-addr v0.7.1 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/memory_addr)
+   Compiling aarch64-cpu v10.0.0
+   Compiling mmio-api v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/mmio-api)
+   Compiling rdif-base v0.9.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-base)
+   Compiling aarch64-cpu v11.2.0
+   Compiling pci_types v0.10.1
+   Compiling pin-project-lite v0.2.17
+   Compiling crossbeam-utils v0.8.23
+   Compiling hash32 v0.3.1
+   Compiling futures-core v0.3.34
+   Compiling num-traits v0.2.19
+   Compiling strum v0.27.2
+   Compiling futures-sink v0.3.34
+   Compiling slab v0.4.12
+   Compiling heapless v0.9.3
+   Compiling rdif-clk v0.5.7 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-clk)
+   Compiling futures-task v0.3.34
+   Compiling rdif-power v0.9.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-power)
+   Compiling futures-channel v0.3.34
+   Compiling rdif-reset v0.2.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-reset)
+   Compiling spinning_top v0.3.0
+   Compiling rdif-pcie v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-pcie)
+   Compiling rdif-msi v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-msi)
+   Compiling futures-util v0.3.34
+   Compiling rdif-intc v0.16.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-intc)
+   Compiling rdif-iommu v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-iommu)
+   Compiling anyhow v1.0.104
+   Compiling futures-io v0.3.34
+   Compiling acpi v6.1.1
+   Compiling arrayvec v0.7.8
+   Compiling zeroize v1.9.1
+   Compiling crossbeam-epoch v0.9.21
+   Compiling rdif-serial v0.10.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-serial)
+   Compiling smccc v0.2.3
+   Compiling const-default v1.0.0
+   Compiling pcie v0.7.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/pci/pcie)
+   Compiling uguid v2.2.1
+   Compiling const-str v1.1.0
+   Compiling num_enum v0.7.6
+   Compiling uefi-raw v0.14.0
+   Compiling rlsf v0.2.3
+   Compiling crossbeam-queue v0.3.14
+   Compiling rust_decimal v1.43.0
+   Compiling rdif-pwm v0.2.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-pwm)
+   Compiling buddy-slab-allocator v0.6.1 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/buddy-slab-allocator)
+   Compiling ucs2 v0.3.3
+   Compiling foldhash v0.2.0
+   Compiling ptr_meta v0.3.2
+   Compiling accessor v0.3.3
+   Compiling utf8-width v0.1.9
+   Compiling page-table-generic v0.9.1 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/page-table-generic)
+   Compiling fdt-raw v0.3.0
+   Compiling ranges-ext v0.6.4 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/ranges-ext)
+   Compiling some-serial v0.7.8 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/serial/some-serial)
+   Compiling nb v1.1.0
+   Compiling kernutil v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/kernutil)
+   Compiling xhci v0.9.2
+   Compiling crossbeam v0.8.5
+   Compiling chrono v0.4.45
+   Compiling crossbeam-skiplist v0.1.3
+   Compiling rdif-input v0.3.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-input)
+   Compiling volatile v0.6.1
+   Compiling byte-unit v5.2.6
+   Compiling embedded-hal v1.0.0
+   Compiling fdt-edit v0.2.3
+   Compiling rockchip-pwm v0.2.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/pwm/rockchip-pwm)
+   Compiling sg200x-pwm v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/pwm/sg200x-pwm)
+   Compiling cv181x-clock v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/soc/cv181x-clock)
+   Compiling rockchip-pm v0.4.10 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/soc/rockchip/rockchip-pm)
+   Compiling rdif-vsock v0.3.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-vsock)
+   Compiling axbacktrace v0.4.12 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axbacktrace)
+   Compiling allocator-api2 v0.2.21
+   Compiling ax-linked-list-r4l v0.5.7 (/home/ljorjin/starry-work/tgoskits-task10-11/components/linked_list_r4l)
+   Compiling fdt-parser v0.4.19
+   Compiling rdif-pinctrl v0.2.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-pinctrl)
+   Compiling equivalent v1.0.2
+   Compiling ax-arm-pl031 v0.4.7 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/rtc/arm_pl031)
+   Compiling hashbrown v0.16.1
+   Compiling rdrive v0.25.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/rdrive)
+   Compiling ax-sched v0.5.11 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axsched)
+   Compiling ax-task v0.8.4 (/home/ljorjin/starry-work/tgoskits-task10-11/components/ax-task)
+   Compiling aarch64-cpu-ext v0.1.4
+   Compiling memchr v2.8.3
+   Compiling futures v0.3.34
+   Compiling usb-if v0.8.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/usb/usb-if)
+   Compiling linux-raw-sys v0.12.1
+   Compiling dma-api v0.10.2 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/dma-api)
+   Compiling arm-scmi-rs v0.1.11 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/firmware/arm-scmi-rs)
+   Compiling rdif-block v0.13.2 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-block)
+   Compiling ax-cpu v0.10.3 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axcpu)
+   Compiling sdmmc-host v0.1.8 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/blk/sdmmc-host)
+   Compiling rdif-eth v0.6.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-eth)
+   Compiling arm-gic-driver v0.18.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/intc/arm-gic-driver)
+   Compiling rockchip-soc v0.4.8 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/soc/rockchip/rockchip-soc)
+   Compiling crab-usb v0.12.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/usb/usb-host)
+   Compiling rockchip-npu v0.7.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/npu/rockchip-npu)
+   Compiling sdmmc-protocol v0.5.4 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/blk/sdmmc-protocol)
+   Compiling sdhci-host v0.5.2 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/blk/sdhci-host)
+   Compiling uefi v0.37.0
+   Compiling cpu-local v0.4.3 (/home/ljorjin/starry-work/tgoskits-task10-11/components/cpu-local)
+   Compiling cqhci-host v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/blk/cqhci-host)
+   Compiling ax-percpu v0.4.24 (/home/ljorjin/starry-work/tgoskits-task10-11/components/percpu/percpu)
+   Compiling rd-net v0.3.3 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/net/rd-net)
+   Compiling ax-plat v0.15.0 (/home/ljorjin/starry-work/tgoskits-task10-11/platforms/ax-plat)
+   Compiling dwmmc-host v0.4.2 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/blk/dwmmc-host)
+   Compiling dwmac4 v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/net/dwmac4)
+   Compiling realtek-rtl8125 v0.3.3 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/net/realtek-rtl8125)
+   Compiling axpoll v0.7.0 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axpoll)
+   Compiling zerocopy v0.8.62
+   Compiling ax-alloc v0.9.2 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/ax-alloc)
+   Compiling event-listener v5.4.2
+   Compiling axklib v0.9.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axklib)
+   Compiling event-listener-strategy v0.5.4
+   Compiling ax-io v0.7.2 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axio)
+   Compiling concurrent-queue v2.5.0
+   Compiling ax-memory-set v0.8.0 (/home/ljorjin/starry-work/tgoskits-task10-11/memory/memory_set)
+   Compiling smallvec v1.16.3
+   Compiling rand_core v0.6.4
+   Compiling bitflags v1.3.2
+   Compiling atomic-waker v1.1.2
+   Compiling managed v0.8.0
+   Compiling adler2 v2.0.1
+   Compiling ax-block v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/fs/ax-block)
+   Compiling axfs-ng-vfs v0.8.1 (/home/ljorjin/starry-work/tgoskits-task10-11/fs/axfs-ng-vfs)
+   Compiling async-channel v2.5.0
+   Compiling someboot v0.7.2 (/home/ljorjin/starry-work/tgoskits-task10-11/platforms/someboot)
+   Compiling miniz_oxide v0.9.1
+   Compiling axpoll-set v0.1.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axpoll-set)
+   Compiling smoltcp v0.13.1 (https://github.com/MF-B/smoltcp.git?rev=d02258d63bfc2a13da22d2bc3a6bc0d8de19ffb0#d02258d6)
+   Compiling scope-local v0.6.5 (/home/ljorjin/starry-work/tgoskits-task10-11/components/scope-local)
+   Compiling lru v0.16.4
+   Compiling ringbuf v0.4.8
+   Compiling rsext4 v0.9.2 (/home/ljorjin/starry-work/tgoskits-task10-11/fs/rsext4)
+   Compiling axpanic v0.1.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/axpanic)
+   Compiling either v1.19.0
+   Compiling syscalls v0.8.1
+   Compiling ax-log v0.6.1 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axlog)
+   Compiling rdif-cpufreq v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-cpufreq)
+   Compiling bitmaps v3.2.1
+   Compiling ax-ctor-bare v0.4.10 (/home/ljorjin/starry-work/tgoskits-task10-11/components/ctor_bare/ctor_bare)
+   Compiling itertools v0.14.0
+   Compiling rdif-gpu v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-gpu)
+   Compiling rdif-display v0.5.0 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/interface/rdif-display)
+   Compiling hashbrown v0.17.1
+   Compiling somehal v0.11.3 (/home/ljorjin/starry-work/tgoskits-task10-11/platforms/somehal)
+   Compiling ax-cpumask v0.4.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/cpumask)
+   Compiling kbindings v0.3.0
+   Compiling spin v0.9.9
+   Compiling lru v0.18.5
+   Compiling printf-compat v0.4.0
+   Compiling flatten_objects v0.2.4
+   Compiling axerrno v0.2.2
+   Compiling ax-errno v0.6.3
+   Compiling ax-driver v0.18.1 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/ax-driver)
+   Compiling drm-kapi v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/components/drm-kapi)
+   Compiling plain v0.2.3
+   Compiling rand_core v0.10.1
+   Compiling scroll v0.13.0
+   Compiling ax-input v0.7.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axinput)
+   Compiling zero v0.1.3
+   Compiling xmas-elf v0.9.1
+   Compiling goblin v0.10.7
+   Compiling chacha20 v0.10.2
+   Compiling combine v4.6.8
+   Compiling starry-vm v0.6.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/StarryOS/vm)
+   Compiling static_assertions v1.1.0
+   Compiling aliasable v0.1.3
+   Compiling libc v0.2.190
+   Compiling function_name v0.3.0
+   Compiling axplat-dyn v0.10.4 (/home/ljorjin/starry-work/tgoskits-task10-11/platforms/axplat-dyn)
+   Compiling ppv-lite86 v0.2.21
+   Compiling ax-hal v0.8.4 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axhal)
+   Compiling ax-mm v0.8.4 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axmm)
+   Compiling rand_chacha v0.3.1
+   Compiling ax-ipi v0.6.5 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axipi)
+   Compiling kmod-tools v0.3.0
+   Compiling ax-net v0.13.6 (/home/ljorjin/starry-work/tgoskits-task10-11/net/ax-net)
+   Compiling ax-gpu v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axgpu)
+   Compiling kapi v0.3.0
+   Compiling kdrm-core v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/components/kdrm-core)
+   Compiling tp-lexer v0.5.5
+   Compiling static-keys v0.8.2
+   Compiling ax-tracepoint v0.6.1 (/home/ljorjin/starry-work/tgoskits-task10-11/components/ax-tracepoint)
+   Compiling ddebug v0.5.5
+   Compiling ax-display v0.7.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axdisplay)
+   Compiling kmod-loader v0.3.1
+   Compiling kernel-elf-parser v0.3.4
+   Compiling ax-fs-ng v0.11.2 (/home/ljorjin/starry-work/tgoskits-task10-11/fs/ax-fs-ng)
+   Compiling ouroboros v0.18.5
+   Compiling rand v0.10.3
+   Compiling kbpf-basic v0.6.0
+   Compiling usb-serial v0.1.4 (/home/ljorjin/starry-work/tgoskits-task10-11/drivers/usb/usb-serial)
+   Compiling uluru v3.1.0
+   Compiling kprobe v0.6.0
+   Compiling ax-cgroup v0.3.0 (/home/ljorjin/starry-work/tgoskits-task10-11/components/ax-cgroup)
+   Compiling axhvc v0.5.1 (/home/ljorjin/starry-work/tgoskits-task10-11/virtualization/axhvc)
+   Compiling strum v0.28.0
+   Compiling axivc v0.1.1 (/home/ljorjin/starry-work/tgoskits-task10-11/virtualization/axivc)
+   Compiling downcast-rs v2.0.2
+   Compiling lz4_flex v0.14.0
+   Compiling rbpf v0.4.1
+   Compiling ax-drm v0.1.0 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axdrm)
+   Compiling ax-runtime v0.13.5 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/modules/axruntime)
+   Compiling ax-api v0.8.6 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/api/arceos_api)
+   Compiling starry-signal v0.10.5 (/home/ljorjin/starry-work/tgoskits-task10-11/os/StarryOS/signal)
+   Compiling ax-posix-api v0.6.8 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/api/arceos_posix_api)
+   Compiling ax-std v0.7.5 (/home/ljorjin/starry-work/tgoskits-task10-11/os/arceos/ulib/axstd)
+   Compiling starry-kernel v0.12.1 (/home/ljorjin/starry-work/tgoskits-task10-11/os/StarryOS/kernel)
+   Compiling starryos v0.5.39 (/home/ljorjin/starry-work/tgoskits-task10-11/os/StarryOS/starryos)
+    Finished `release` profile [optimized] target(s) in 10m 38s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/home/ljorjin/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core), memchr v2.8.3
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Converting ELF to BIN format...
+  elf: /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos
+  bin: /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin
+/home/ljorjin/.rustup/toolchains/nightly-2026-11-13-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-objcopy --strip-all -O binary /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin
+[axbuild] cargo build package=starryos target=scripts/targets/bare/aarch64-unknown-none-softfloat.json config=<default> ... done (641.72s)
+[axbuild] AXBT map: /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.axbt
+[axbuild] cargo build elf=/home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos
+[axbuild] cargo build bin=/home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin
+[axbuild] cargo build artifact_dir=/home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release
+[axbuild] accepted known upstream Rust #134375 future-incompatibility for core@0.0.0, memchr@2.8.3
+[axbuild] starry build package=starryos target=aarch64-unknown-none-softfloat arch=aarch64 ... done (658.05s)
+[axbuild] starry artifact elf=/home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos
+[axbuild] starry bin refresh /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin ...
+rust-objcopy --strip-all -O binary /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin
+[axbuild] starry bin refresh /home/ljorjin/starry-work/tgoskits-task10-11/target/aarch64-unknown-none-softfloat/release/starryos.bin ... done (91.85ms)

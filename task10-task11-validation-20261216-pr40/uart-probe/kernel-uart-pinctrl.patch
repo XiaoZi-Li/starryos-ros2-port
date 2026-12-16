@@ -1,0 +1,71 @@
+diff --git a/drivers/ax-driver/src/serial/ns16550.rs b/drivers/ax-driver/src/serial/ns16550.rs
+index 57131593..d5a28405 100644
+--- a/drivers/ax-driver/src/serial/ns16550.rs
++++ b/drivers/ax-driver/src/serial/ns16550.rs
+@@ -7,6 +7,7 @@ use rdrive::{
+     probe::{
+         OnProbeError,
+         acpi::{AcpiId, AcpiInfo, ProbeAcpi},
++        fdt::ResourcePrepareConfig,
+     },
+     register::ProbeFdt,
+ };
+@@ -87,6 +88,58 @@ fn probe(probe: ProbeFdt<'_>) -> Result<(), OnProbeError> {
+     let (info, plat_dev) = probe.into_parts();
+ 
+     info!("Probing NS16550 serial device: {}", info.node.name());
++    if info
++        .node
++        .compatibles()
++        .any(|compatible| compatible == "rockchip,rk3576-uart")
++    {
++        match info
++            .prepare_resources(ResourcePrepareConfig::default().with_optional_clock_providers())
++        {
++            Ok(_) => info!(
++                "[{}] RK3576 UART clocks and resets prepared",
++                info.node.name()
++            ),
++            Err(err) => log::warn!(
++                "[{}] RK3576 UART prepare_resources failed: {err:?}",
++                info.node.name()
++            ),
++        }
++        #[cfg(feature = "pinctrl")]
++        {
++            if let Some(fdt) = rdrive::with_fdt(Clone::clone) {
++                match rdrive::get_one::<rdif_pinctrl::PinctrlDevice>() {
++                    Some(pinctrl) => match pinctrl.lock() {
++                        Ok(mut pinctrl) => {
++                            if let Err(err) =
++                                pinctrl.apply_fdt_default_state(&fdt, info.node.as_node())
++                            {
++                                log::warn!(
++                                    "[{}] RK3576 UART apply pinctrl failed: {err:?}",
++                                    info.node.name()
++                                );
++                            } else {
++                                info!("[{}] RK3576 UART pinctrl applied", info.node.name());
++                            }
++                        }
++                        Err(err) => log::warn!(
++                            "[{}] RK3576 UART pinctrl lock failed: {err:?}",
++                            info.node.name()
++                        ),
++                    },
++                    None => log::warn!(
++                        "[{}] RK3576 UART pinctrl device missing",
++                        info.node.name()
++                    ),
++                }
++            } else {
++                log::warn!(
++                    "[{}] live FDT unavailable for RK3576 UART pinctrl",
++                    info.node.name()
++                );
++            }
++        }
++    }
+     let base_reg = info
+         .node
+         .regs()

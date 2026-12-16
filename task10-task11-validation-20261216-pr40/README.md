@@ -68,3 +68,11 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\start_web_consol
 ## 原始日志与文件
 
 本轮目录下的 `pr40-boot-state-*.log`、`usb-enum-*.log`、`pidof-check-*.log`、`upload-*.log`、`web-console-*.log`、`console-screenshot.png` 以及写入 PC 端日志（根目录 `task2-so-linger/flashing-20261215/write-combined-transcript.txt` 对应前一轮；本轮的 `flashing-pr40-write-transcript.txt` 在同目录）记录了本次过程。工具源码在 `tools/`。
+
+## 2026-12-16 下午：USB-C 底盘通道、网页控制与串口排查
+
+- 把 ESP32-C3 小板侧面的 USB-C 口用数据线接到 ROCK 4D 下层 USB-A 口并冷启动后，`/sys/bus/usb/devices` 出现 `2-3`，`/dev/bus/usb/002/003` 枚举为 `303a:1001`；网页上位机 `controller_present` 变为 true，相机仍为 30 fps 1280×720。`after-usbc-reconnect-*.log` 和 `controller-recheck-*.log` 保留了这次切换前后的串口原始记录，`esp32_base_control_PROTOCOL.md` 是底盘 `AA 55` 协议文档。
+- 新增板端 `chassis-agent`（`tools/chassis_agent.c` 与 `tools/esp_cdc.h`，静态 aarch64），监听 8082，通过 USBFS 声明 ESP32-C3 的 CDC 数据接口，支持 `INIT`/`CONFIG`/`GET_STATUS`/`GET_ENCODER`/`SET_SPEEDS`/`STOP`。初始化后状态为 READY（PPR 4680、PWM 200 Hz），`GET_STATUS` 回包校验通过；任一 USB 交换失败会重新打开设备并发送复位，500 ms 无有效速度指令会自动停车。
+- PC 端 `web_console.py` 增加 `/api/chassis/init`、`/api/chassis/drive`、`/api/chassis/stop`，`dashboard.html` 增加底盘控制卡片（按住方向键持续下发、松手/失焦立即停车、安全复选框未勾选时方向键禁用）。无头浏览器确认卡片显示 ARMED/READY、四个方向键禁用且无 JS 错误。实车运动方向和低速点动尚未正式记录。
+- 串口直连排查：原版 ESP32 固件每个回包同时写 USB CDC 和硬件 UART0（GPIO20 RX / GPIO21 TX，115200 8N1），但当前 StarryOS 只启用了调试控制台 `ttyS0`，其余 40-pin UART 在 DTB 中均为 disabled，串口驱动也未应用 pinmux。为此在独立 WSL 工作树 `~/starry-work/tgoskits-uart-probe`（分支 `uart/probe-20261216`）里给 RK3576 16550 驱动补了 `prepare_resources` 和 pinctrl 应用，并准备了打开 UART2/3/4/7/10 的探针 DTB；相关补丁、DTS、DTB 在 `uart-probe/`。探针 `starryos.bin` SHA-256 为 `a989d95a66c6d3386f833d658b7f14761c4d90a2297f305c990a660c1c1b464e`，探针 DTB SHA-256 为 `0087bfcd7391ecc5aecdd62dfec316deaf90e9d0a609eb6b437c79f3221c7cbd`；板端监听工具为 `tools/uart_rx_probe.c`。截至本次提交尚未写卡上板，下一步写卡后运行监听确认哪一路收到 `AA 55 91` 帧。
+- Wi-Fi 结论：板载 Wi-Fi 模块是 USB 接口的 AIC8800（`a69c:8d80`），tgoskits 当前只有 SG2002/CV181x 的 SDIO 驱动；rootfs 也没有 wpa_supplicant/iw/sshd，因此暂不直接启用板载 Wi-Fi，后续需要外接无线桥接或在板端提供静态网页控制台。

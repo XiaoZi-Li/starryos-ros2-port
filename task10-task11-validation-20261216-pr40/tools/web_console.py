@@ -182,6 +182,52 @@ class BoardStatus:
         return data
 
 
+class ChassisClient:
+    def __init__(self, host: str, port: int):
+        self.base = f"http://{host}:{port}"
+        self.opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        self.lock = threading.Lock()
+        self.state: dict = {}
+        self.updated_at = 0.0
+        self.error = "connecting"
+        self.thread = threading.Thread(target=self._run, daemon=True)
+        self.thread.start()
+
+    def _request(self, path: str, method: str = "GET", timeout: float = 1.2) -> dict:
+        req = urllib.request.Request(self.base + path, method=method)
+        with self.opener.open(req, timeout=timeout) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def _run(self) -> None:
+        while True:
+            try:
+                payload = self._request("/status", timeout=1.0)
+                with self.lock:
+                    self.state = payload
+                    self.updated_at = time.time()
+                    self.error = ""
+            except Exception as exc:
+                with self.lock:
+                    self.error = f"{type(exc).__name__}: {exc}"
+            time.sleep(0.5)
+
+    def snapshot(self) -> dict:
+        with self.lock:
+            data = dict(self.state)
+            data["error"] = self.error
+            data["updated_at"] = self.updated_at
+            return data
+
+    def init(self) -> dict:
+        return self._request("/init", method="POST", timeout=2.0)
+
+    def drive(self, left: int, right: int) -> dict:
+        return self._request(f"/drive?left={int(left)}&right={int(right)}", method="POST", timeout=2.0)
+
+    def stop(self) -> dict:
+        return self._request("/stop", method="POST", timeout=2.0)
+
+
 USB_NAMES = {
     "1d6b:0003": ("USB 3.0 根集线器", "root"),
     "1d6b:0002": ("USB 2.0 根集线器", "root"),
@@ -204,10 +250,12 @@ def parse_usb(raw: str) -> list[dict]:
     return result
 
 
-def create_app(camera_host: str, camera_port: int, board_host: str, board_port: int) -> Flask:
+def create_app(camera_host: str, camera_port: int, board_host: str, board_port: int,
+               chassis_port: int = 8082) -> Flask:
     app = Flask(__name__, template_folder=str(ROOT), static_folder=None)
     camera = CameraRelay(camera_host, camera_port)
     board = BoardStatus(board_host, board_port)
+    chassis = ChassisClient(board_host, chassis_port)
 
     @app.get("/")
     def index():
@@ -222,9 +270,39 @@ def create_app(camera_host: str, camera_port: int, board_host: str, board_port: 
             "network": b.get("network", {}),
             "usb": usb,
             "camera": camera.stats(),
+            "chassis": chassis.snapshot(),
             "controller_present": any(d["id"] == "303a:1001" for d in usb),
             "server_time": time.time(),
         })
+
+    @app.post("/api/chassis/init")
+    def api_chassis_init():
+        try:
+            return jsonify(chassis.init())
+        except Exception as exc:
+            return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 502
+
+    @app.post("/api/chassis/stop")
+    def api_chassis_stop():
+        try:
+            return jsonify(chassis.stop())
+        except Exception as exc:
+            return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 502
+
+    @app.post("/api/chassis/drive")
+    def api_chassis_drive():
+        data = request.get_json(silent=True) or {}
+        try:
+            left = int(data.get("left", 0))
+            right = int(data.get("right", 0))
+        except (TypeError, ValueError):
+            return jsonify({"ok": False, "error": "invalid left/right"}), 400
+        if abs(left) > 100 or abs(right) > 100:
+            return jsonify({"ok": False, "error": "left/right must be -100..100"}), 400
+        try:
+            return jsonify(chassis.drive(left, right))
+        except Exception as exc:
+            return jsonify({"ok": False, "error": f"{type(exc).__name__}: {exc}"}), 502
 
     @app.get("/video")
     def video():
@@ -266,8 +344,9 @@ def main():
     parser.add_argument("--board-host", default="169.254.38.73")
     parser.add_argument("--board-port", type=int, default=8081)
     parser.add_argument("--camera-port", type=int, default=8080)
+    parser.add_argument("--chassis-port", type=int, default=8082)
     args = parser.parse_args()
-    app = create_app(args.board_host, args.camera_port, args.board_host, args.board_port)
+    app = create_app(args.board_host, args.camera_port, args.board_host, args.board_port, args.chassis_port)
     app.run(host=args.host, port=args.port, threaded=True, use_reloader=False)
 
 
