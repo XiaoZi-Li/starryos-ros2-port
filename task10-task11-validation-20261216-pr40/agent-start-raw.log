@@ -1,0 +1,16 @@
+
+~ # [6nchmod +x /tmp/t11agent/board-agent; rm -f /tmp/t11agent/agent.log; /tmp/t11a
+gent/board-agent >/tmp/t11agent/agent.log 2>&1 & echo AGENT_STARTED
+[37m[306.446247 4:17179869247 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[306.446588 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[306.450346 4:17179869247 [37mstarry_kernel::task::ops:563] [32mTask(17179869247, "busybox") exit with code: 0[m[m
+[37m[306.450950 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[306.450554 4:17179869247 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[306.455746 5:21474836543 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[306.456089 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[306.459748 5:21474836543 [37mstarry_kernel::task::ops:563] [32mTask(21474836543, "busybox") exit with code: 0[m[m
+[37m[306.460321 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[306.459950 5:21474836543 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[306.464776 4:25769803839 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff450[m[m
+AGENT_STARTED
+~ # [6n

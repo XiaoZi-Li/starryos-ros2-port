@@ -1,0 +1,29 @@
+
+~ # [6nchmod +x /tmp/t11esp/esp-status; /tmp/t11esp/esp-status --selftest; echo SEL
+FTEST_EXIT:$?
+[37m[129.090849 4:17179869241 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[129.091187 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[129.094861 4:17179869241 [37mstarry_kernel::task::ops:563] [32mTask(17179869241, "busybox") exit with code: 0[m[m
+[37m[129.095340 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[129.095039 4:17179869241 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[129.099468 4:21474836537 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[129.099760 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+PASS CDC selection, vendor exclusion, truncation, identity, status XOR[37m[129.100974 4:21474836537 [37mstarry_kernel::task::ops:563] [32mTask(21474836537, "esp-status") exit with code: 0[m[m
+
+[37m[129.101565 6:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+SELFTEST_EXIT:0
+[37m[129.101166 4:21474836537 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6n/tmp/t11esp/esp-status --get-status; echo STATUS_EXIT:$?
+[37m[129.229513 4:25769803833 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[129.229836 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+USB /dev/bus/usb/001/001 1d6b:0003
+USB /dev/bus/usb/001/002 1e45:8022
+USB /dev/bus/usb/002/001 1d6b:0002
+USB /dev/bus/usb/002/002 1a40:0101
+USB /dev/bus/usb/002/003 a69c:8d80
+[37m[129.232710 4:25769803833 [37mstarry_kernel::task::ops:563] [32mTask(25769803833, "esp-status") exit with code: 512[m[m
+Need one ESP 303a:1001, nothing sent
+[37m[129.233117 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+STATUS_EXIT:2
+[37m[129.232879 4:25769803833 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6n

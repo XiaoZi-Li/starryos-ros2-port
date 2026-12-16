@@ -1,0 +1,50 @@
+
+~ # [6n[37m[453.948607 4:511101108286 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[453.958903 4:511101108286 [37mstarry_kernel::task::ops:563] [32mTask(511101108286, "busybox") exit with code: 0[m[m
+[37m[453.959041 1:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 153, options: WaitPidOptions(0x0)[m[m
+[37m[453.959101 4:511101108286 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+mkdir -p /root/rock4d-tools; cp /tmp/t11stream/mjpeg-stream /root/rock4d-too
+ls/mjpeg-stream; cp /tmp/t11agent/board-agent /root/rock4d-tools/board-agent; cp
+ /tmp/t11svc/start.sh /root/rock4d-tools/start.sh; chmod +x /root/rock4d-tools/m
+jpeg[37m[454.766039 4:515396075582 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+-stream /root/roc[37m[454.776760 4:515396075582 [37mstarry_kernel::task::ops:563] [32mTask(515396075582, "busybox") exit with code: 0[m[m
+k[37m[454.776882 2:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 154, options: WaitPidOptions(0x0)[m[m
+4[37m[454.776951 4:515396075582 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+d-tools/board-agent /root/rock4d-tools/start.sh; sha256su
+m /root/rock4d-tools/mjpeg-stream /root/rock4d-tools/board-agent /root/rock4d-to
+ols/start.sh; echo INSTALL_EXIT:$?
+[37m[454.910725 4:519691042878 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3ffffffece0[m[m
+[37m[454.911065 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[454.917700 4:519691042878 [37mstarry_kernel::task::ops:563] [32mTask(519691042878, "busybox") exit with code: 0[m[m
+[37m[454.918171 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[454.917910 4:519691042878 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[454.923297 4:523986010174 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3ffffffece0[m[m
+[37m[454.923604 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[454.931724 4:523986010174 [37mstarry_kernel::task::ops:563] [32mTask(523986010174, "busybox") exit with code: 0[m[m
+[37m[454.932196 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[454.931925 4:523986010174 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[454.936767 4:528280977470 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3ffffffee80[m[m
+[37m[454.937136 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[454.943191 4:528280977470 [37mstarry_kernel::task::ops:563] [32mTask(528280977470, "busybox") exit with code: 0[m[m
+[37m[454.943705 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[454.943408 4:528280977470 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[454.948625 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[454.948301 4:532575944766 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff020[m[m
+[37m[454.954408 4:532575944766 [37mstarry_kernel::task::ops:563] [32mTask(532575944766, "busybox") exit with code: 0[m[m
+[37m[454.954922 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[454.954613 4:532575944766 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[454.959468 4:536870912062 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[454.959772 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[454.963803 4:536870912062 [37mstarry_kernel::task::ops:563] [32mTask(536870912062, "busybox") exit with code: 0[m[m
+[37m[454.964443 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[454.964044 4:536870912062 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[454.969018 4:541165879358 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[454.969300 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+105244891ecd343883c31fa742973e02244e8a5729c9e2bce0cdbf1fac88052a  /root/rock4d-tools/mjpeg-stream
+2dc2989409929bfe46eae87c3b0355c6381df33a8168f83f948916cf76d2f3cd  /root/rock4d-tools/board-agent
+[37m[454.978421 4:541165879358 [37mstarry_kernel::task::ops:563] [32mTask(541165879358, "busybox") exit with code: 0[m[m
+28a9dba30fad93e1cb8a9e2ff52732ea459990d7184e04674bb38bcc28bb40f9  /root/rock4d-tools/start.sh
+[37m[454.978927 2:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+INSTALL_EXIT:0
+[37m[454.978618 4:541165879358 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6n

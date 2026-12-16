@@ -1,0 +1,13 @@
+
+~ # [6nchmod +x /tmp/t11info/usb-info; /tmp/t11info/usb-info; echo INFO_EXIT:$?
+[37m[240.963772 4:34359738424 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[240.964130 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[240.967799 4:34359738424 [37mstarry_kernel::task::ops:563] [32mTask(34359738424, "busybox") exit with code: 0[m[m
+[37m[240.968305 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[240.967980 4:34359738424 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[240.972495 4:38654705720 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[240.972828 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[240.975664 5:38654705721 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x14d20, sp=0x56ad0[m[m
+device_count=5
+BUS 2 DEV 3 a69c:8d80 class=00 bcd=0100
+[37m[240.981671 2:38654705720 [37mcrab_usb::backend::kmod::xhci::endpoint:226] [33mxhci: transfer error dci=1 kind=control code=BabbleDetectedError remaining=1[m[m

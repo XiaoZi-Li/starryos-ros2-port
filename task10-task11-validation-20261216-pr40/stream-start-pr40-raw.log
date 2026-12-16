@@ -1,0 +1,17 @@
+
+~ # [6nchmod +x /tmp/t11stream/mjpeg-stream; rm -f /tmp/t11stream/stream.log; /tmp/
+t11stream/mjpeg-stream 1e45 8022 1280 720 30 8080 >/tmp/t11stream/stream.log 2>&
+1 & echo STREAM_STARTED
+[37m[178.932774 4:17179869240 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[178.933107 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[178.936758 4:17179869240 [37mstarry_kernel::task::ops:563] [32mTask(17179869240, "busybox") exit with code: 0[m[m
+[37m[178.937318 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[178.936939 4:17179869240 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[178.943082 4:21474836536 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[178.943376 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[178.947889 4:21474836536 [37mstarry_kernel::task::ops:563] [32mTask(21474836536, "busybox") exit with code: 0[m[m
+[37m[178.948379 3:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[178.948066 4:21474836536 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[178.953000 4:25769803832 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff450[m[m
+STREAM_STARTED
+~ # [6n[37m[178.957443 5:34359738422 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x18d10, sp=0x5bad0[m[m

@@ -1,0 +1,13 @@
+
+~ # [6n[37m[440.673036 4:416611827774 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0xe120, sp=0x3ffffffc6f0[m[m
+[37m[440.683415 3:25769803839 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: 130, options: WaitPidOptions(0x0)[m[m
+[37m[440.683272 4:416611827774 [37mstarry_kernel::task::ops:563] [32mTask(416611827774, "busybox") exit with code: 0[m[m
+[37m[440.683495 4:416611827774 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 34[m[m
+which pidof
+[37m[441.434410 4:420906795070 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[441.434713 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+/bin/pidof
+[37m[441.439131 4:420906795070 [37mstarry_kernel::task::ops:563] [32mTask(420906795070, "busybox") exit with code: 0[m[m
+[37m[441.439643 1:4294967349 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[441.439339 4:420906795070 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n
