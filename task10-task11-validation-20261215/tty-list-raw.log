@@ -1,0 +1,23 @@
+
+~ # [6nls /dev/tty* 2>&1
+[37m[380.900632 4:12884901953 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[380.900889 5:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;35m/dev/tty[m      [1;35m/dev/ttyS0[m    [1;35m/dev/ttyUSB0[m
+[37m[380.905265 4:12884901953 [37mstarry_kernel::task::ops:563] [32mTask(12884901953, "busybox") exit with code: 0[m[m
+~ # [37m[380.905665 5:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[380.905457 4:12884901953 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+cat /proc/tty/drivers 2>&1
+[37m[380.985477 4:17179869249 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[380.985805 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+cat: can't open '/proc/tty/drivers': No such file or directory
+[37m[380.990002 4:17179869249 [37mstarry_kernel::task::ops:563] [32mTask(17179869249, "busybox") exit with code: 256[m[m
+~ # [37m[380.990445 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[380.990199 4:17179869249 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+ls /sys/bus/usb/devices
+[37m[381.059812 4:21474836545 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[381.060131 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;36m1-2[m   [1;36musb1[m
+[37m[381.064860 4:21474836545 [37mstarry_kernel::task::ops:563] [32mTask(21474836545, "busybox") exit with code: 0[m[m
+[37m[381.065360 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[381.065073 4:21474836545 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

@@ -1,0 +1,8 @@
+reboot
+[37m[210.665847 4:47244640309 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[210.666164 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[210.707100 4:47244640309 [37mstarry_kernel::task::signal:763] [32mSend signal SIGTERM to process 1[m[m
+[37m[210.707351 4:47244640309 [37mstarry_kernel::task::ops:563] [32mTask(47244640309, "busybox") exit with code: 0[m[m
+[37m[210.707801 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[210.707525 4:47244640309 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

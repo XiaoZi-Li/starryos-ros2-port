@@ -32,3 +32,22 @@
 2. 任务 10 已完成基础链路和双向 100 包 UDP；若需正式验收还差 100 Mbps 全双工 30 秒 50M iperf3（PR #9 作者用板端 `iperf3 -s -A 0`）和拔插协商记录。无需先追 PR #9 合并。
 3. 摄像头单帧跑通后，再写薄的 PC 端遥控 + MJPEG 拉流程序（现有仓库无现成方案），把底盘控制通道和摄像头画面打通；不要碰原任务 10/11 工作树。
 4. 任务 2 的最终独立验证仍只使用 `af049b...` 镜像记录；合并镜像的验证结果作为任务 10/11 复用体验记录单独存放，避免混淆。
+
+## 2026-12-16 上午续查
+
+- 10:34 用户重新接上板子，COM5 正常，uptime 19s，`eth0` 仍 `UP,LOWER_UP`，但 `/tmp` 已清空（重新上电）。`/sys/bus/usb/devices` 仍只有根 hub `usb1`（speed 480，idVendor 1d6b/idProduct 0003），`/dev/bus/usb/001` 只有 `001`，仍没有摄像头 `1e45:8022`。
+- 10:39 左右通过串口发 `reboot` 只触发了给 PID 1 发 SIGTERM，busybox 退出后回到 `~ #`，没有真正重启，捕获 781 字节，不是启动日志。需要人工断电/上电或物理确认上层 USB 口后重新抓日志。
+
+## 2026-12-16 上午 UVC 实时流结果
+
+- 用户确认摄像头插上层 USB 3.0 口并人工断电重启；uptime 26s 时 `/sys/bus/usb/devices` 出现 `1-2 usb1`，`/dev/bus/usb/001` 出现 `001 002`，摄像头成功枚举。
+- 复用 PR #39 的 libuvc/libusb 源并用 musl 编译的最小抓帧工具 `/tmp/t11snap/snap-musl` 运行 `1e45 8022 1280 720 30 /tmp/t11snap/frame1.jpg`，退出 0：`bus=1 device=2 VID:PID=1e45:8022 manufacturer=Suyin product=HD Camera`；`FRAME ... format=MJPEG size=1280x720 bytes=159482 since_open_ms=243 since_stream_ms=68`，结束 `UVC_SNAP_OK`。取回并解码确认是 1280×720 RGB JPEG，SHA-256 `6d007bd988548f67aa9817961d91e4e8bc4a544466dcbcbaa88ea83f13eb74ff`，文件 `starryos-ros2-port/task10-task11-validation-20261215/frame1.jpg`。
+- 编写并编译最小实时 MJPEG TCP 流服务 `mjpeg-stream-arm64`（SHA-256 `105244891ecd343883c31fa742973e02244e8a5729c9e2bce0cdbf1fac88052a`）：libuvc 取 1280×720 MJPEG，监听板端 `0.0.0.0:8080`，每帧为 4 字节大端长度 + JPEG。串口上传板端并回读哈希一致；板端添加 IP `169.254.38.73/16`，后台启动 `/tmp/t11stream/mjpeg-stream 1e45 8022 1280 720 30 8080`，日志 `STREAM_LISTEN port=8080 format=MJPEG size=1280x720 fps=30`。
+- PC 用 `E:\anaconda3\python.exe .tmp-board/task11/pc_viewer.py 169.254.38.73 --port 8080 --frames 10 --output ...\stream-preview.jpg` 实测连续收到 10 帧，`elapsed_s=1.238 avg_fps=8.1`，最后帧 155,610 字节；预览 `stream-preview.jpg` 80,688 字节，SHA-256 `482542b1cc1a0158b2b211a94a1751629ede1610dcf445bde6f747928b5d0d6b`，可解码为 1280×720。流服务日志出现 `CLIENT_CONNECTED`、`CLIENT_DISCONNECTED`。GUI 查看器源码同目录 `pc_viewer.py`（tkinter+Pillow），尚未在桌面长期打开。
+- 底盘控制：板端 `/dev/ttyUSB0` 节点存在但打开返回 `No such device`；当前 `/sys/bus/usb/devices` 只有相机 `1-2` 和根 hub，下层 hub/ESP32-C3 没枚举。参考 PR #33 的 `drive.c`/`wheels.c`，底盘走 USB CDC/批量端点，帧头 AA 55，初始化 `AA 55 01 00 01`，配置 `AA 55 02 04 12 48 00 C8 94`，停车 `AA 55 11 01 02 12`，驱动命令 `AA 55 13 04 <speed_x_hi> <speed_x_lo> <speed_y_hi> <speed_y_lo> <xor>`；但需先让下层 hub/ESP32-C3 枚举（候选 PR #40 尚未合入），目前不能真实控车。
+- 2026-12-16 GitHub 状态更新：PR #9 已合入 integration（合并提交 `a91ea67c`，integration 最新 `fabcd4d7`，另含 #31）；PR #40 仍 open，最新 head `24b80220`，基于旧基线 `4cfe8669`，包含双 USB/下层 hub 支持。
+
+## 下一步（2026-12-16 上午起）
+
+1. 保存并推送当前 UVC 流服务的日志、源码和抓到的首帧/预览；把本地任务 10 分支同步到最新 integration `fabcd4d7`（PR #9 已合入，不再需要 cherry-pick #9）。
+2. 为控车，下一候选是把 PR #40 的 USB hub/双控制器支持与 #41 合并到最新 integration 之上构建新镜像，板端验证相机 + `/dev/ttyUSB0`/ESP32-C3 枚举；确认后再实现 PC 键盘遥控（按 PR #33 协议）和实时画面整合到同一控制台。不要在其他任务分支上直接改。

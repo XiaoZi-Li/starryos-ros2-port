@@ -1,0 +1,41 @@
+
+~ # [6nstty -F /dev/ttyUSB0 -a 2>&1; echo STTY_DONE
+[37m[413.927909 4:60129542209 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[413.928267 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+stty: can't open '/dev/ttyUSB0': No such device
+[37m[413.934391 4:60129542209 [37mstarry_kernel::task::ops:563] [32mTask(60129542209, "busybox") exit with code: 256[m[m
+[37m[413.934845 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+STTY_DONE
+[37m[413.934586 4:60129542209 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+~ # [6ntimeout 2 dd if=/dev/ttyUSB0 bs=1 count=64 >/tmp/ttyusb.bin 2>/tmp/ttyusb.er
+r; echo DD_EXIT:$?; wc -c /tmp/ttyusb.bin; hexdump -C /tmp/ttyusb.bin; cat /tmp/
+ttyusb.err
+[37m[414.181945 4:64424509505 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff020[m[m
+[37m[414.182277 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[414.187606 5:12884901952 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x601483d0, sp=0x3fffffffd20[m[m
+[37m[414.189178 4:12884901955 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffffb80[m[m
+[37m[414.189324 5:12884901952 [37mstarry_kernel::task::ops:563] [32mTask(12884901952, "busybox") exit with code: 0[m[m
+[37m[414.189750 1:64424509505 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[414.189549 5:12884901952 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 47[m[m
+[37m[414.198867 3:64424509505 [37mstarry_kernel::task::ops:563] [32mTask(64424509505, "busybox") exit with code: 256[m[m
+[37m[414.199382 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+DD_EXIT:1
+[37m[414.199095 3:64424509505 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[414.203858 4:68719476801 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff1c0[m[m
+[37m[414.204129 2:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+0 /tmp/ttyusb.bin
+[37m[414.209609 4:68719476801 [37mstarry_kernel::task::ops:563] [32mTask(68719476801, "busybox") exit with code: 0[m[m
+[37m[414.210056 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[414.209805 4:68719476801 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[414.213529 4:73014444097 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff360[m[m
+[37m[414.213732 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[37m[414.220812 4:73014444097 [37mstarry_kernel::task::ops:563] [32mTask(73014444097, "busybox") exit with code: 0[m[m
+[37m[414.221216 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[414.221014 4:73014444097 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[414.224491 4:77309411393 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[414.224686 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+dd: can't open '/dev/ttyUSB0': No such device
+[37m[414.228685 4:77309411393 [37mstarry_kernel::task::ops:563] [32mTask(77309411393, "busybox") exit with code: 0[m[m
+[37m[414.229147 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[414.228914 4:77309411393 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6n

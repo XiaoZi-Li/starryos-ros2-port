@@ -1,0 +1,47 @@
+
+~ # [6ncat /proc/uptime
+[37m[ 19.313216 4:4294967349 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 19.314548 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+19.32 152.00
+[37m[ 19.322733 4:4294967349 [37mstarry_kernel::task::ops:563] [32mTask(4294967349, "busybox") exit with code: 0[m[m
+[37m[ 19.323116 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 19.322901 4:4294967349 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nip a
+[37m[ 19.375633 4:8589934645 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 19.375921 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP qlen 1000
+    link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+    inet 127.0.0.1/8 scope host dynamic lo
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc mq state UP qlen 1000
+[37m[ 19.395136 4:8589934645 [37mstarry_kernel::task::ops:563] [32mTask(8589934645, "busybox") exit with code: 0[m[m
+    link/ether 0a:13:88:9c:03:d3 brd ff:ff:ff:ff:ff:ff
+[37m[ 19.395525 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 19.395303 4:8589934645 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /sys/bus/usb/devices
+[37m[ 19.436589 4:12884901941 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 19.436905 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+[1;36musb1[m
+[37m[ 19.443334 4:12884901941 [37mstarry_kernel::task::ops:563] [32mTask(12884901941, "busybox") exit with code: 0[m[m
+[37m[ 19.443772 7:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 19.443497 4:12884901941 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls -l /dev/bus/usb/001
+[37m[ 19.499882 4:17179869237 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff6a0[m[m
+[37m[ 19.500170 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+total 0
+crw-rw-rw-    1 root     root      189,   0 Jan  1 00:00 [1;35m001[m
+[37m[ 19.512692 4:17179869237 [37mstarry_kernel::task::ops:563] [32mTask(17179869237, "busybox") exit with code: 0[m[m
+[37m[ 19.513092 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+~ # [37m[ 19.512872 4:17179869237 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[6nls /tmp/t11snap 2>&1; ls /tmp/t10udp 2>&1
+[37m[ 19.574713 4:21474836533 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 19.575022 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ls: /tmp/t11snap: No such file or directory
+[37m[ 19.580212 4:21474836533 [37mstarry_kernel::task::ops:563] [32mTask(21474836533, "busybox") exit with code: 256[m[m
+[37m[ 19.580600 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[37m[ 19.580393 4:21474836533 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
+[37m[ 19.583993 4:25769803829 [37mstarry_kernel::task::user:83] [32mEnter user space: ip=0x6014839c, sp=0x3fffffff500[m[m
+[37m[ 19.584285 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(0x0)[m[m
+ls: /tmp/t10udp: No such file or directory
+[37m[ 19.588510 4:25769803829 [37mstarry_kernel::task::ops:563] [32mTask(25769803829, "busybox") exit with code: 256[m[m
+~ # [37m[ 19.588982 1:4294967348 [37mstarry_kernel::syscall::task::wait:380] [32msys_waitpid <= pid: -1, options: WaitPidOptions(WNOHANG)[m[m
+[6n[37m[ 19.588713 4:25769803829 [37mstarry_kernel::task::signal:763] [32mSend signal SIGCHLD to process 1[m[m
